@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ring_size">340dp</dimen>
+    <dimen name="camera_size">256dp</dimen>
+    <dimen name="welcome_dial">304dp</dimen>
+    <dimen name="welcome_face">241dp</dimen>
+</resources>

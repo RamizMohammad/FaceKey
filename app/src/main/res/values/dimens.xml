@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_margin">20dp</dimen>
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="row_min_height">56dp</dimen>
+    <!-- Smaller ring for short phones; full size in values-h760dp. -->
+    <dimen name="ring_size">290dp</dimen>
+    <dimen name="camera_size">218dp</dimen>
+    <dimen name="welcome_dial">232dp</dimen>
+    <dimen name="welcome_face">184dp</dimen>
+</resources>

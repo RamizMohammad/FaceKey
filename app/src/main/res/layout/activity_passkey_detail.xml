@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fk_background" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="28dp">
+        <ImageButton android:id="@+id/back" style="@style/FK.Back" />
+        <TextView android:id="@+id/avatar" android:layout_width="76dp" android:layout_height="76dp" android:layout_marginStart="@dimen/page_margin" android:layout_marginTop="16dp" android:background="@drawable/bg_site_tile_large" android:gravity="center" android:importantForAccessibility="no" android:textAppearance="@style/TextAppearance.FK.TileLg" android:textColor="@color/fk_on_primary" />
+        <TextView android:id="@+id/site" style="@style/FK.PageTitle" android:layout_marginTop="18dp" />
+        <TextView android:id="@+id/user" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin" android:layout_marginTop="6dp" android:layout_marginBottom="16dp" android:textAppearance="@style/TextAppearance.FK.Body" android:textColor="@color/fk_on_surface_variant" />
+        <LinearLayout android:id="@+id/rows" style="@style/FK.Rows" />
+        <TextView android:id="@+id/note" style="@style/FK.Note" android:layout_marginTop="20dp" />
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_delete" style="@style/Widget.FaceKey.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delete passkey" android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin" android:layout_marginTop="24dp" android:textColor="@color/fk_error" app:backgroundTint="@color/fk_error_container" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fk_background" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="28dp">
+        <ImageButton android:id="@+id/back" style="@style/FK.Back" />
+        <TextView style="@style/FK.PageTitle" android:text="Unlock window" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin" android:layout_marginTop="12dp" android:text="How long your face works after you use fingerprint or PIN." android:textAppearance="@style/TextAppearance.FK.Body" android:textColor="@color/fk_on_surface_variant" />
+        <FrameLayout android:layout_width="208dp" android:layout_height="208dp" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp" android:layout_marginBottom="16dp">
+            <com.loopax.facekey.ui.TickDialView android:id="@+id/dial" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+                android:gravity="center_horizontal" android:orientation="vertical">
+                <TextView android:id="@+id/number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFeatureSettings="tnum" android:includeFontPadding="false" android:textAppearance="@style/TextAppearance.FK.NumberMd" android:textColor="@color/fk_on_surface" />
+                <TextView android:id="@+id/unit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.FK.Body" android:textColor="@color/fk_on_surface_variant" />
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:id="@+id/options" style="@style/FK.Rows" />
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/note" style="@style/FK.Note" android:layout_marginTop="24dp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

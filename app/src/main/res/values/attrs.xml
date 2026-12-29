@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="TickDialView">
+        <attr name="dialLitColor" format="color" />
+        <attr name="dialIdleColor" format="color" />
+        <!-- 0..1 of the ring that is lit, clockwise from the top. -->
+        <attr name="dialProgress" format="float" />
+        <!-- Where ticks start, as a fraction of the radius. -->
+        <attr name="dialInner" format="float" />
+    </declare-styleable>
+</resources>

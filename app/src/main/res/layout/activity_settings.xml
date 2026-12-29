@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fk_background" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="28dp">
+        <ImageButton android:id="@+id/back" style="@style/FK.Back" />
+        <TextView style="@style/FK.PageTitle" android:text="Settings" />
+        <!-- Is Android using FaceKey? -->
+        <LinearLayout android:id="@+id/row_provider" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin" android:layout_marginTop="18dp" android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_status" android:gravity="center_vertical" android:minHeight="80dp"
+            android:orientation="horizontal" android:paddingStart="20dp" android:paddingTop="14dp" android:paddingEnd="16dp" android:paddingBottom="14dp">
+            <ImageView android:id="@+id/status_icon" android:layout_width="38dp" android:layout_height="38dp"
+                android:importantForAccessibility="no" android:src="@drawable/ic_brand" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/status_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.FK.Section" />
+                <TextView android:id="@+id/status_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:textAppearance="@style/TextAppearance.FK.Meta" />
+            </LinearLayout>
+            <ImageView android:id="@+id/status_chevron" android:layout_width="18dp" android:layout_height="18dp"
+                android:layout_marginStart="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_forward" />
+        </LinearLayout>
+
+        <TextView style="@style/FK.CardGroup" android:text="Face unlock" />
+        <LinearLayout style="@style/FK.Card">
+            <LinearLayout android:id="@+id/row_face_scan" style="@style/FK.CardRow">
+                <ImageView style="@style/FK.CardIcon" android:src="@drawable/ic_brand" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/FK.CardTitle" android:text="Face scan" />
+                    <TextView android:id="@+id/face_scan_value" style="@style/FK.CardSub" />
+                </LinearLayout>
+                <TextView android:id="@+id/face_scan_action" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:textAppearance="@style/TextAppearance.FK.Link" android:textColor="@color/fk_accent" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_window" style="@style/FK.CardRow">
+                <ImageView style="@style/FK.CardIcon" android:src="@drawable/ic_clock" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/FK.CardTitle" android:text="Unlock window" />
+                    <TextView android:id="@+id/window_value" style="@style/FK.CardSub" />
+                </LinearLayout>
+                <ImageView style="@style/FK.Chevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_face_delete" style="@style/FK.CardRow">
+                <ImageView style="@style/FK.CardIcon" android:src="@drawable/ic_trash_line" app:tint="@color/fk_error" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/FK.CardTitle" android:text="Delete face data" android:textColor="@color/fk_error" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/face_scan_warning" style="@style/FK.Note" android:layout_marginTop="10dp" android:visibility="gone" />
+
+        <TextView style="@style/FK.CardGroup" android:text="Theme" />
+        <RadioGroup android:id="@+id/theme_group" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_card" android:contentDescription="Theme" android:orientation="horizontal" android:padding="4dp">
+            <RadioButton android:id="@+id/theme_system" style="@style/FK.Segment" android:drawableTop="@drawable/ic_theme_system" android:text="System" />
+            <RadioButton android:id="@+id/theme_light" style="@style/FK.Segment" android:drawableTop="@drawable/ic_theme_light" android:text="Light" />
+            <RadioButton android:id="@+id/theme_dark" style="@style/FK.Segment" android:drawableTop="@drawable/ic_theme_dark" android:text="Dark" />
+        </RadioGroup>
+
+        <TextView style="@style/FK.CardGroup" android:text="App" />
+        <LinearLayout style="@style/FK.Card">
+            <LinearLayout android:id="@+id/row_passkeys" style="@style/FK.CardRow">
+                <ImageView style="@style/FK.CardIcon" android:src="@drawable/ic_key_small" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/FK.CardTitle" android:text="Saved passkeys" />
+                </LinearLayout>
+                <TextView android:id="@+id/passkeys_value" style="@style/FK.RowValue" />
+                <ImageView style="@style/FK.Chevron" />
+            </LinearLayout>
+            <LinearLayout style="@style/FK.CardRow" android:background="@null">
+                <ImageView style="@style/FK.CardIcon" android:src="@drawable/ic_grid" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_launcher"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Show in app drawer"
+                    android:textAppearance="@style/TextAppearance.FK.Strong" android:textColor="@color/fk_on_surface" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Debug builds only -->
+        <LinearLayout android:id="@+id/dev_section" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+        <TextView style="@style/FK.Group" android:text="Developer" />
+        <LinearLayout style="@style/FK.Rows">
+            <LinearLayout style="@style/FK.Row" android:background="@null" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_simulate"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Simulate face scan"
+                    android:textAppearance="@style/TextAppearance.FK.Label" android:textColor="@color/fk_on_surface" />
+            </LinearLayout>
+            <LinearLayout style="@style/FK.Row" android:background="@null" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_liveness_observe"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Liveness: observe only (never blocks)"
+                    android:textAppearance="@style/TextAppearance.FK.Label" android:textColor="@color/fk_on_surface" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_test_picker" style="@style/FK.Row">
+                <TextView style="@style/FK.RowLabel" android:text="Test system passkey picker" android:textColor="@color/fk_accent" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_calib_label" style="@style/FK.Row">
+                <TextView style="@style/FK.RowLabel" android:text="Calibration label" />
+                <TextView android:id="@+id/calib_label_value" style="@style/FK.RowValue" />
+                <ImageView style="@style/FK.Chevron" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_calib_share" style="@style/FK.Row">
+                <TextView android:id="@+id/calib_share_text" style="@style/FK.RowLabel" android:text="Share calibration log" android:textColor="@color/fk_accent" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/row_calib_clear" style="@style/FK.Row">
+                <TextView style="@style/FK.RowLabel" android:text="Clear calibration log" android:textColor="@color/fk_error" />
+            </LinearLayout>
+        </LinearLayout>
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="24dp" android:layout_weight="1" />
+        <TextView android:id="@+id/version_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin" android:gravity="center"
+            android:textAppearance="@style/TextAppearance.FK.Meta" android:textColor="@color/fk_on_surface_variant" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

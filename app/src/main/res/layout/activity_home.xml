@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fk_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <LinearLayout android:id="@+id/hero" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/fk_hero" android:gravity="center_horizontal" android:orientation="vertical" android:paddingBottom="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical"
+                android:orientation="horizontal" android:paddingStart="@dimen/page_margin" android:paddingEnd="8dp">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:importantForAccessibility="no"
+                    android:src="@drawable/ic_brand" app:tint="@color/fk_hero_text" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:layout_weight="1" android:text="FaceKey" android:textAppearance="@style/TextAppearance.FK.Brand" android:textColor="@color/fk_hero_text" />
+                <ImageButton android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Settings"
+                    android:scaleType="center" android:src="@drawable/ic_sliders" app:tint="@color/fk_hero_text" />
+            </LinearLayout>
+
+            <FrameLayout android:layout_width="248dp" android:layout_height="248dp" android:layout_marginTop="8dp">
+                <com.loopax.facekey.ui.TickDialView android:id="@+id/dial" android:layout_width="match_parent" android:layout_height="match_parent"
+                app:dialIdleColor="@color/fk_hero_tick_idle" app:dialLitColor="@color/fk_hero_tick_on" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center"
+                    android:gravity="center_horizontal" android:orientation="vertical" android:paddingStart="48dp" android:paddingEnd="48dp">
+                    <TextView android:id="@+id/number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFeatureSettings="tnum" android:includeFontPadding="false" android:textAppearance="@style/TextAppearance.FK.Number" android:textColor="@color/fk_hero_text" />
+                    <ImageView android:id="@+id/dial_icon" android:layout_width="64dp" android:layout_height="64dp"
+                        android:importantForAccessibility="no" android:visibility="gone" app:tint="@color/fk_hero_text" />
+                    <TextView android:id="@+id/caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:textAppearance="@style/TextAppearance.FK.BodySm" android:textColor="@color/fk_hero_muted" />
+                </LinearLayout>
+            </FrameLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/hero_button" style="@style/Widget.FaceKey.Button.Hero" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:gravity="center_vertical" android:minHeight="48dp" android:orientation="horizontal" android:paddingStart="@dimen/page_margin">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:accessibilityHeading="true" android:text="Recent passkeys" android:textAppearance="@style/TextAppearance.FK.Section" android:textColor="@color/fk_on_surface" />
+            <TextView android:id="@+id/see_all" android:layout_width="wrap_content" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless" android:gravity="center_vertical"
+                android:paddingStart="12dp" android:paddingEnd="@dimen/page_margin" android:textAppearance="@style/TextAppearance.FK.Link" android:textColor="@color/fk_accent" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/recent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:id="@+id/recent_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/page_margin" android:layout_marginEnd="@dimen/page_margin" android:layout_marginTop="8dp" android:text="When a site offers to create a passkey, choose FaceKey and it will show up here." android:visibility="gone" android:textAppearance="@style/TextAppearance.FK.Body" android:textColor="@color/fk_on_surface_variant" />
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+        <TextView android:id="@+id/provider_status" style="@style/FK.Note" android:layout_marginTop="24dp" android:drawablePadding="10dp"
+            android:gravity="center_vertical" android:minHeight="48dp" android:textAppearance="@style/TextAppearance.FK.Meta" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
