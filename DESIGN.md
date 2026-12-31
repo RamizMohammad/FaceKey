@@ -77,6 +77,19 @@ Surfaces are meant to feel like physical objects you can press.
 - **Wells:** step numbers, the active nav pill, the note and the placeholders are slightly sunken.
 - **Off switches:** every lift and press stops when the device asks for reduced motion, and hover lifts are off on touch screens. Focus outlines stay visible on every control.
 
+## Stack and interaction layer (React)
+
+The site is Vite + React + TypeScript + Tailwind CSS v4 + Motion, prerendered to static HTML. The interactive pieces are written for this site in the spirit of odiaui (odiaui's registry could not be reached from the build environment, so none of its code is used):
+
+- **Moving heading letters (Home):** each letter of the heading rises into place in turn when the page opens, then leans toward the pointer as it passes, on a spring. Screen readers get the plain sentence.
+- **Dock navigation:** the four pages sit in one sunken tray; a raised pill rests under the current page and glides to the link under the pointer or keyboard focus, and the hovered link swells slightly.
+- **Phone tilt:** app screens tilt toward the pointer in 3D on a spring, like a phone turned in the hand. Only with a mouse or trackpad.
+- **Reveal on scroll:** sections below the fold lift into place as they come into view. The prerendered page shows everything, so nothing stays hidden without script.
+- **Contents marker (Technical details):** a cobalt marker slides to the section being read.
+- **Tick ring:** the orbiting 72-tick ring, now a React component.
+
+All of it turns off for reduced motion (Motion's reducedMotion setting plus CSS media queries).
+
 ## Motion
 
 Only the hero ring moves on its own. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

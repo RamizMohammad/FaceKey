@@ -1,0 +1,24 @@
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-row">
+        <p>Loopax Technologies</p>
+        <div className="footer-links">
+          <p>
+            Contact: <span className="placeholder">[CONTACT EMAIL]</span>
+          </p>
+          <p>
+            <a href="/privacy/">Privacy policy</a>
+          </p>
+        </div>
+      </div>
+      <div className="wrap">
+        <svg className="wordmark" viewBox="0 0 1000 238" aria-hidden="true" focusable="false">
+          <text x="-11.9" y="184" fontSize="253">
+            FaceKey
+          </text>
+        </svg>
+      </div>
+    </footer>
+  );
+}

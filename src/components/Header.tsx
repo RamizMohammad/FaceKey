@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { motion } from "motion/react";
+import { routes, type RouteKey } from "../lib/routes";
+import { flatRing } from "../lib/ring";
+
+const MARK = flatRing(112, 160);
+
+export function Mark() {
+  return (
+    <svg viewBox="0 0 340 340" strokeWidth={16} strokeLinecap="round" aria-hidden="true" focusable="false">
+      {MARK.map((t, i) => (
+        <line key={i} className={t.on ? "on" : "off"} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
+      ))}
+    </svg>
+  );
+}
+
+/*
+ * Dock-style navigation: the four pages sit in one raised tray. A soft pill
+ * rests under the current page and glides to whichever link the pointer or
+ * keyboard focus is on, and the link under the pointer swells slightly.
+ */
+export function Header({ current }: { current: RouteKey }) {
+  const [hover, setHover] = useState<RouteKey | null>(null);
+  const target = hover ?? current;
+
+  return (
+    <header className="site-header">
+      <div className="wrap header-row">
+        <a className="brand" href="/">
+          <Mark />
+          <span>FaceKey</span>
+        </a>
+        <nav className="dock" aria-label="Main" onPointerLeave={() => setHover(null)}>
+          <ul>
+            {routes.map((r) => (
+              <li key={r.key}>
+                <motion.a
+                  href={r.path}
+                  aria-current={r.key === current ? "page" : undefined}
+                  className={r.key === target ? "is-target" : undefined}
+                  onPointerEnter={() => setHover(r.key)}
+                  onFocus={() => setHover(r.key)}
+                  onBlur={() => setHover(null)}
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                >
+                  {r.key === target && (
+                    <motion.span
+                      className="dock-pill"
+                      layoutId="dock-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="dock-label">{r.label}</span>
+                </motion.a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
