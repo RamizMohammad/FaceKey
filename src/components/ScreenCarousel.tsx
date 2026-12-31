@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Screen } from "./Device";
 
 /*
- * Carousel of app screens: the chosen phone rises to the centre on a soft
- * glow while the others step back, and a big title swaps by sliding up.
+ * Carousel of app screens: five phones on one baseline, the chosen one in the
+ * centre, slightly larger, on a soft glow, and a big title swaps by sliding up.
  * Titles and lines come from the app walkthrough.
  */
 const ITEMS: { name: string; title: string; text: string; dark?: string }[] = [
@@ -33,7 +33,6 @@ export function ScreenCarousel() {
 
   return (
     <section className="carousel" aria-labelledby="carousel-label">
-      <div className="carousel-bgtext" aria-hidden="true">FaceKey</div>
       <div className="wrap carousel-head">
         <h2 className="eyebrow" id="carousel-label">Inside the app</h2>
         <div className="carousel-title" aria-live="polite" aria-atomic="true">
@@ -83,15 +82,16 @@ export function ScreenCarousel() {
               type="button"
               key={item.name}
               className={isCurrent ? "carousel-item is-current" : "carousel-item"}
+              data-far={Math.min(far, 3)}
               aria-label={`Show ${item.title}`}
               aria-current={isCurrent ? "true" : undefined}
               tabIndex={-1}
               onClick={() => setIndex(k)}
               animate={{
-                x: `${off * 118}%`,
-                y: isCurrent ? "-6%" : "4%",
-                scale: isCurrent ? 1.16 : 0.84 - Math.min(far, 3) * 0.03,
-                opacity: far > 3 ? 0 : isCurrent ? 1 : 0.82 - far * 0.12,
+                x: `${off * 112}%`,
+                y: "0%",
+                scale: isCurrent ? 1.06 : far === 1 ? 0.92 : 0.84,
+                opacity: far > 2 ? 0 : far === 2 ? 0.8 : 1,
                 zIndex: 10 - far,
               }}
               transition={spring}

@@ -140,6 +140,12 @@ Reduced motion: the row stops bobbing, the story is no longer pinned and every s
 - The footer, with the wordmark, is the end of the last panel (Privacy policy), and the wordmark is sized to fit fully at every width.
 - The progress bar runs along a faint track on the header's bottom edge, as one piece with it.
 
+## Inside the app panel
+
+- The eyebrow, the big sliding title and its line sit centred in their own row above the phones, so nothing ever covers them. The title is sized to stay on one line.
+- Five phones stand on one baseline (three on phones), sized from the space left on screen so the whole panel fits at 1366 × 768 and 1920 × 1080. The chosen one is only slightly larger, the others are full colour, and the outer pair fades a little.
+- The counter and arrows sit centred under the row. The blurred wordmark behind this panel is gone.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

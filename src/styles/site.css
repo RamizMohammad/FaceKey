@@ -1391,3 +1391,50 @@ html:not(.js) .deck-panel {
   border: 2px solid transparent; background-clip: padding-box;
 }
 .footer-links { gap: 8px 22px; }
+
+/* =====================================================================
+   Inside the app: heading in its own row, five phones on one baseline
+   that always fit, everything inside one screen.
+   ===================================================================== */
+
+.carousel-bgtext { display: none; }
+.js .carousel {
+  justify-content: flex-start;
+  padding-top: calc(var(--header-h, 72px) + clamp(12px, 3vh, 32px));
+  padding-bottom: clamp(16px, 3vh, 32px);
+  margin-top: 0;
+}
+
+/* Heading row: centred, never covered */
+.carousel-head { text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; }
+.carousel .eyebrow { margin-bottom: 6px; }
+.carousel-title { width: 100%; height: 1.05em; font-size: clamp(2.25rem, 1rem + 5vw, 5.25rem); }
+.carousel-title-text { position: absolute; left: 0; right: 0; text-align: center; }
+.carousel-text { margin: 10px auto 0; max-width: 52ch; min-height: 3em; text-align: center; font-size: 1rem; opacity: 0.85; }
+
+/* Phone row: sized from the space left on screen, so nothing overlaps the heading */
+.carousel-stage {
+  position: relative; z-index: 1;
+  height: clamp(240px, calc(var(--deck-h, 100dvh) - var(--header-h, 72px) - 330px), 640px);
+  margin-top: clamp(8px, 2vh, 20px);
+  container-type: size;
+  overflow: hidden;
+}
+.carousel-item {
+  --w: min(37cqh, 16.5cqw);
+  bottom: 4%; width: var(--w); margin-left: calc(var(--w) / -2);
+}
+.carousel-item .device { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 36px -18px rgba(5, 12, 40, 0.55); }
+.carousel-item.is-current .device { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 28px 48px -18px rgba(5, 12, 40, 0.65); }
+.carousel-item::after { bottom: -6%; height: 12%; }
+.carousel-item[data-far="3"] { visibility: hidden; }
+
+/* Counter and arrows centred under the row */
+.carousel-controls { justify-content: center; gap: 20px; padding-top: clamp(10px, 2vh, 20px); }
+
+@media (max-width: 699px) {
+  .carousel-stage { height: clamp(260px, 46vh, 420px); }
+  .carousel-item { --w: min(37cqh, 27cqw); }
+  .carousel-item[data-far="2"] { visibility: hidden; }
+  .carousel-text { font-size: 0.9375rem; }
+}
