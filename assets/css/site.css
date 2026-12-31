@@ -407,3 +407,216 @@ ol.plain, ul.plain { padding-left: 1.25em; }
   .site-header { position: static; }
   html { scroll-padding-top: 16px; }
 }
+
+/* =====================================================================
+   Tactile layer: surfaces that feel physical. Layered shadows, a fine
+   inner highlight on top edges, light grain on panels, and controls that
+   lift on hover and press in when touched, with a small spring.
+   Everything here is CSS only; the grain is an inline SVG, no requests.
+   ===================================================================== */
+
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+
+  --hl: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --edge: inset 0 0 0 1px rgba(15, 23, 48, 0.06);
+  --lift-1: 0 1px 1px rgba(15, 23, 48, 0.04), 0 2px 4px rgba(15, 23, 48, 0.05), 0 6px 12px -6px rgba(15, 23, 48, 0.08);
+  --lift-2: 0 2px 2px rgba(15, 23, 48, 0.04), 0 8px 16px -6px rgba(15, 23, 48, 0.10), 0 24px 40px -16px rgba(15, 23, 48, 0.16);
+  --press: inset 0 2px 4px rgba(15, 23, 48, 0.10), inset 0 0 0 1px rgba(15, 23, 48, 0.08);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.05;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hl: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --lift-1: 0 1px 1px rgba(0, 0, 0, 0.6), 0 6px 12px -6px rgba(0, 0, 0, 0.8);
+    --lift-2: 0 2px 2px rgba(0, 0, 0, 0.6), 0 24px 40px -16px rgba(0, 0, 0, 0.9);
+    --press: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --grain-opacity: 0.07;
+  }
+}
+
+/* Grain on tinted panels */
+.section-tint, .page-head, .site-footer, .hero { position: relative; isolation: isolate; }
+.section-tint::after, .page-head::after, .site-footer::after, .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); opacity: var(--grain-opacity); mix-blend-mode: multiply;
+}
+.hero::after { z-index: 0; opacity: 0.10; mix-blend-mode: overlay; }
+.hero-grid { position: relative; z-index: 1; }
+@media (prefers-color-scheme: dark) {
+  .section-tint::after, .page-head::after, .site-footer::after { mix-blend-mode: screen; }
+}
+
+/* Hero: soft light from the top left, like a lit sheet of coloured card */
+.hero {
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    radial-gradient(80% 70% at 90% 100%, rgba(8, 20, 80, 0.35), transparent 60%),
+    #1b45d6;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background:
+      radial-gradient(120% 90% at 12% 0%, rgba(143, 170, 255, 0.14), transparent 55%),
+      #0b1a5c;
+  }
+}
+
+/* Buttons: raised, lift on hover, press in */
+.btn {
+  position: relative;
+  transition: transform var(--t-med) var(--ease-spring), box-shadow var(--t-med) var(--ease-out),
+              background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+  will-change: transform;
+}
+.btn-light {
+  background: linear-gradient(#ffffff, #eef2fd);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(15, 23, 48, 0.08),
+              0 1px 2px rgba(5, 12, 40, 0.25), 0 8px 20px -8px rgba(5, 12, 40, 0.55);
+}
+.btn-light:hover {
+  background: linear-gradient(#ffffff, #e6ecfc);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(15, 23, 48, 0.08),
+              0 2px 4px rgba(5, 12, 40, 0.25), 0 16px 28px -10px rgba(5, 12, 40, 0.6);
+}
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -10px rgba(5, 12, 40, 0.6);
+}
+.btn-ghost-light:hover { transform: translateY(-2px); }
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: 80ms;
+}
+.btn-light:active { background: #e3e9fb; box-shadow: inset 0 2px 5px rgba(15, 23, 48, 0.18), 0 1px 1px rgba(5, 12, 40, 0.2); }
+.btn-ghost-light:active { background: rgba(5, 12, 40, 0.18); box-shadow: inset 0 2px 6px rgba(5, 12, 40, 0.35); }
+
+/* Navigation pills */
+.site-nav a {
+  transition: transform var(--t-med) var(--ease-spring), background-color var(--t-fast) ease,
+              color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+.site-nav a:hover { box-shadow: var(--hl), var(--edge); }
+.site-nav a:active { transform: scale(0.96); box-shadow: var(--press); transition-duration: 80ms; }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 1px 2px rgba(27, 69, 214, 0.14), inset 0 0 0 1px rgba(27, 69, 214, 0.12); }
+@media (prefers-color-scheme: dark) {
+  .site-nav a[aria-current="page"] { box-shadow: inset 0 0 0 1px rgba(143, 170, 255, 0.2); }
+}
+
+/* Raised surfaces: cards, steps, panels, tables, notes */
+.card, .step, .panel, .table-wrap, .note {
+  box-shadow: var(--hl), var(--edge), var(--lift-1);
+  border-color: transparent;
+}
+.card, .step {
+  transition: transform var(--t-med) var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+  will-change: transform;
+}
+.card:hover, .step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hl), var(--edge), var(--lift-2);
+}
+.card:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: var(--press);
+  transition-duration: 90ms;
+}
+.card .go { transition: transform var(--t-med) var(--ease-spring); }
+.card .go::after { content: " \2192"; display: inline-block; transition: transform var(--t-med) var(--ease-spring); }
+.card:hover .go::after { transform: translateX(4px); }
+
+/* Step numbers look like small pressed-in wells */
+.step-num { box-shadow: inset 0 1px 2px rgba(27, 69, 214, 0.18), inset 0 0 0 1px rgba(27, 69, 214, 0.10); }
+
+/* The phone in each step slides up a little as the card lifts */
+.step-shot { box-shadow: inset 0 8px 16px -12px rgba(15, 23, 48, 0.18); }
+.step-shot .device { transition: transform 520ms var(--ease-spring); }
+.step:hover .step-shot .device { transform: translateY(-10px); }
+
+/* Note: a slightly sunken plate */
+.note { box-shadow: inset 0 1px 3px rgba(27, 69, 214, 0.10), var(--edge); }
+.note::before { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px -2px rgba(27, 69, 214, 0.6); }
+
+/* Tables: header row reads as a raised strip */
+thead th { box-shadow: inset 0 -1px 0 var(--line); }
+tbody tr { transition: background-color var(--t-fast) ease; }
+tbody tr:hover { background: var(--surface); }
+
+/* Contents list: active feel on press */
+.toc a { transition: color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-med) var(--ease-spring); }
+.toc a:hover { transform: translateX(2px); }
+.toc a:active { transform: translateX(1px) scale(0.99); }
+
+/* Phone frames with real depth: a machined bezel, side buttons, and a
+   screen set slightly into the frame */
+.device {
+  position: relative;
+  background: linear-gradient(145deg, #2a3557 0%, #0f1730 38%, #0a1026 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    0 2px 3px rgba(15, 23, 48, 0.18),
+    0 24px 48px -20px rgba(15, 23, 48, 0.45),
+    0 60px 90px -40px rgba(15, 23, 48, 0.35);
+  transition: transform 520ms var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+}
+.device::before, .device::after {
+  content: ""; position: absolute; width: 1.4%; min-width: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #3a4670, #141c38);
+}
+.device::before { right: -1.1%; top: 18%; height: 9%; }
+.device::after { right: -1.1%; top: 30%; height: 14%; }
+.device img, .device picture {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+@media (prefers-color-scheme: dark) {
+  .device {
+    background: linear-gradient(145deg, #4a4a52 0%, #2a2a2e 40%, #1c1c1f 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 24px 48px -20px rgba(0, 0, 0, 0.9);
+  }
+  .device::before, .device::after { background: linear-gradient(90deg, #55555d, #2a2a2e); }
+}
+.shot:hover .device, .hero-shot:hover .device { transform: translateY(-6px) rotate(-0.6deg); }
+.step-shot .device { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 -4px 20px -8px rgba(15, 23, 48, 0.25); }
+.hero .device {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 30px 60px -20px rgba(3, 8, 32, 0.7),
+    0 80px 120px -40px rgba(3, 8, 32, 0.55);
+}
+
+/* Motion toggle: a small physical switch */
+.motion-toggle {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 10px -4px rgba(3, 8, 32, 0.6);
+  transition: transform var(--t-med) var(--ease-spring), background-color var(--t-fast) ease;
+}
+.motion-toggle:active { transform: scale(0.95); box-shadow: inset 0 2px 5px rgba(3, 8, 32, 0.5); }
+
+/* Focus stays obvious on raised controls */
+.btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.site-nav a:focus-visible, .toc a:focus-visible { outline-offset: 2px; }
+
+/* Placeholders read as small inset tags */
+.placeholder { box-shadow: inset 0 1px 2px rgba(27, 69, 214, 0.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active, .card:hover, .card:active, .step:hover,
+  .step:hover .step-shot .device, .shot:hover .device, .hero-shot:hover .device,
+  .site-nav a:active, .toc a:hover, .toc a:active, .motion-toggle:active { transform: none !important; }
+  .card:hover .go::after { transform: none; }
+}
+@media (hover: none) {
+  .card:hover, .step:hover, .shot:hover .device, .hero-shot:hover .device, .step:hover .step-shot .device { transform: none; }
+}
