@@ -20,7 +20,16 @@ export function Mark() {
  * rests under the current page and glides to whichever link the pointer or
  * keyboard focus is on, and the link under the pointer swells slightly.
  */
-export function Header({ current, tone = "auto" }: { current: RouteKey; tone?: "auto" | "dark" }) {
+type HeaderProps = {
+  current: RouteKey;
+  tone?: "auto" | "dark";
+  /** Which panel is showing, counted from 0, and how many there are. */
+  position?: number;
+  total?: number;
+  sectionLabel?: string;
+};
+
+export function Header({ current, tone = "auto", position, total, sectionLabel }: HeaderProps) {
   const [hover, setHover] = useState<RouteKey | null>(null);
   const target = hover ?? current;
   const ref = useRef<HTMLElement>(null);
@@ -39,10 +48,20 @@ export function Header({ current, tone = "auto" }: { current: RouteKey; tone?: "
   return (
     <header className={tone === "dark" ? "site-header on-dark" : "site-header"} ref={ref}>
       <div className="wrap header-row">
-        <a className="brand" href="#home">
-          <Mark />
-          <span>FaceKey</span>
-        </a>
+        <div className="brand-group">
+          <a className="brand" href="#home">
+            <Mark />
+            <span>FaceKey</span>
+          </a>
+          {position !== undefined && total !== undefined && (
+            <p className="section-counter" aria-live="polite">
+              <span className="section-counter-num">
+                {String(position + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+              </span>
+              <span className="section-counter-label">{sectionLabel}</span>
+            </p>
+          )}
+        </div>
         <nav className="dock" aria-label="Main" onPointerLeave={() => setHover(null)}>
           <ul>
             {routes.map((r) => (
@@ -73,6 +92,15 @@ export function Header({ current, tone = "auto" }: { current: RouteKey; tone?: "
           </ul>
         </nav>
       </div>
+      {position !== undefined && total !== undefined && (
+        <motion.span
+          className="section-progress"
+          aria-hidden="true"
+          initial={false}
+          animate={{ scaleX: (position + 1) / total }}
+          transition={{ type: "spring", stiffness: 140, damping: 24 }}
+        />
+      )}
     </header>
   );
 }

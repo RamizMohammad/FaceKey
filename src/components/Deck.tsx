@@ -21,9 +21,13 @@ type Props = {
 };
 
 const EDGE = 2;
-const WHEEL_THRESHOLD = 60;
-const LOCK_MS = 850;
-const SWIPE_PX = 60;
+/** How far one wheel gesture has to travel before it counts as a deliberate move. */
+const WHEEL_THRESHOLD = 40;
+/** Wheel events closer together than this belong to the same gesture (trackpad momentum included). */
+const GESTURE_GAP_MS = 220;
+/** Minimum time between two panel changes. */
+const COOLDOWN_MS = 900;
+const SWIPE_PX = 70;
 
 function atEdge(el: HTMLElement | null, dir: 1 | -1): boolean {
   if (!el) return true;
@@ -100,51 +104,66 @@ export function Deck({ index, onChange, panels }: Props) {
     return () => ro.disconnect();
   }, []);
 
-  // Wheel, touch and keys.
+  // Wheel, touch and keys. One deliberate gesture moves one panel.
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck) return;
-    let locked = false;
-    let acc = 0;
-    let lockTimer = 0;
+    let lastChange = 0;
+    const current = () => scrollers[indexRef.current].current;
+    const coolingDown = () => performance.now() - lastChange < COOLDOWN_MS;
 
     const step = (dir: 1 | -1) => {
       const next = indexRef.current + dir;
-      if (next < 0 || next >= PANELS.length) return;
-      locked = true;
-      acc = 0;
+      if (next < 0 || next >= PANELS.length || coolingDown()) return false;
+      lastChange = performance.now();
       onChange(next);
-      window.clearTimeout(lockTimer);
-      lockTimer = window.setTimeout(() => { locked = false; }, LOCK_MS);
+      return true;
     };
-    const current = () => scrollers[indexRef.current].current;
+
+    // A gesture is a run of wheel events with no gap longer than GESTURE_GAP_MS.
+    // It can change the panel at most once, and only if it started with the
+    // panel's own content already at its top or bottom, so reaching the end
+    // of a long panel never carries straight on into the next one.
+    let lastWheel = 0;
+    let acc = 0;
+    let used = false;
+    let scrolledInside = false;
 
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const now = performance.now();
+      if (now - lastWheel > GESTURE_GAP_MS) { acc = 0; used = false; scrolledInside = false; }
+      lastWheel = now;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const dir: 1 | -1 = e.deltaY > 0 ? 1 : -1;
-      if (!atEdge(current(), dir)) { acc = 0; return; }
+      if (!atEdge(current(), dir)) { scrolledInside = true; return; }
       e.preventDefault();
-      if (locked) return;
-      acc += e.deltaY;
-      if (Math.abs(acc) >= WHEEL_THRESHOLD) step(dir);
+      if (used || scrolledInside) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      acc += e.deltaY * unit;
+      if (Math.abs(acc) >= WHEEL_THRESHOLD) { used = true; step(dir); }
     };
 
-    let startY = 0, startTop = false, startBottom = false, tracking = false;
+    // Swipes: a clear vertical swipe that starts and ends with the panel at its edge.
+    let startY = 0, startX = 0, startTop = false, startBottom = false, tracking = false;
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) { tracking = false; return; }
       tracking = true;
       startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
       startTop = atEdge(current(), -1);
       startBottom = atEdge(current(), 1);
     };
     const onTouchEnd = (e: TouchEvent) => {
-      if (!tracking || locked) return;
+      if (!tracking) return;
       tracking = false;
       const dy = startY - e.changedTouches[0].clientY;
+      const dx = startX - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > Math.abs(dy)) return;
       if (dy > SWIPE_PX && startBottom && atEdge(current(), 1)) step(1);
       else if (dy < -SWIPE_PX && startTop && atEdge(current(), -1)) step(-1);
     };
 
+    // Keys: Page Up/Down and the arrow keys, once per press (held keys do not repeat panels).
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target as HTMLElement | null;
@@ -152,10 +171,9 @@ export function Deck({ index, onChange, panels }: Props) {
       let dir: 1 | -1 | 0 = 0;
       if (e.key === "PageDown" || e.key === "ArrowDown") dir = 1;
       if (e.key === "PageUp" || e.key === "ArrowUp") dir = -1;
-      if (!dir) return;
-      if (!atEdge(current(), dir)) return;
+      if (!dir || !atEdge(current(), dir)) return;
       e.preventDefault();
-      if (!locked) step(dir);
+      if (!e.repeat) step(dir);
     };
 
     deck.addEventListener("wheel", onWheel, { passive: false });
@@ -167,7 +185,6 @@ export function Deck({ index, onChange, panels }: Props) {
       deck.removeEventListener("touchstart", onTouchStart);
       deck.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKey);
-      window.clearTimeout(lockTimer);
     };
     // The scroller refs never change, so only onChange is a dependency.
   }, [onChange]);
@@ -180,18 +197,6 @@ export function Deck({ index, onChange, panels }: Props) {
         </Panel>
       ))}
 
-      <nav className="pager" aria-label="Sections">
-        <ol>
-          {PANELS.map((p, k) => (
-            <li key={p.id}>
-              <a href={`#${p.id}`} aria-current={k === index ? "true" : undefined} aria-label={p.label}>
-                <span className="pager-dot" aria-hidden="true" />
-                <span className="pager-label" aria-hidden="true">{p.label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
     </div>
   );
 }

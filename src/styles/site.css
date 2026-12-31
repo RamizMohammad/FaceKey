@@ -1150,3 +1150,66 @@ html:not(.js) .deck-panel {
 @media (min-width: 900px) {
   .js .story-visual { height: min(calc((var(--deck-h, 100dvh) - var(--header-h, 72px)) * 0.8), 720px); }
 }
+
+/* =====================================================================
+   UX pass: no dot or pill stamps, a progress bar and section counter in
+   the header in place of the dot pager, phones that always fit.
+   ===================================================================== */
+
+/* Status line: plain small text */
+.intro-status {
+  margin: 0; font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* No dot pager */
+.pager { display: none !important; }
+
+/* Header: section counter beside the logo, progress bar along the bottom */
+.site-header { position: relative; }
+.brand-group { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.section-counter {
+  display: none; align-items: baseline; gap: 10px; margin: 0;
+  padding-left: 18px; border-left: 1px solid var(--line);
+  font-size: var(--fs-small); color: var(--muted); white-space: nowrap;
+}
+.section-counter-num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
+.site-header.on-dark .section-counter { color: rgba(255, 255, 255, 0.75); border-left-color: rgba(255, 255, 255, 0.16); }
+.site-header.on-dark .section-counter-num { color: #ffffff; }
+@media (min-width: 1100px) { .js .section-counter { display: inline-flex; } }
+
+.section-progress { display: none; }
+.js .section-progress {
+  display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); transform-origin: 0 50%; pointer-events: none;
+}
+.site-header.on-dark .section-progress { background: #8faaff; }
+
+/* Steps in the story: numbers as plain type, not badges */
+.story-step-num {
+  width: auto; height: auto; background: none !important; box-shadow: none !important; border-radius: 0;
+  font: 700 0.875rem/1.9 var(--font-head); letter-spacing: 0.04em; color: var(--muted);
+  font-variant-numeric: tabular-nums; min-width: 2ch;
+}
+.story-steps li.is-active .story-step-num { color: var(--accent); }
+
+/* Note: an accent bar instead of a round badge */
+.note::before { content: none; }
+.note { border-left: 3px solid var(--accent) !important; }
+
+/* Intro: balanced vertically, phones sized from the column so they always fit */
+.intro-grid { padding-top: clamp(8px, 2vh, 24px); padding-bottom: clamp(40px, 9vh, 96px); }
+.intro h1 { margin-top: 16px; }
+.intro-row-wrap {
+  container-type: inline-size;
+  height: auto; aspect-ratio: 100 / 52;
+  width: 100%; max-height: 64vh;
+  perspective: 1600px; perspective-origin: 0% 50%;
+  overflow: hidden;
+}
+.intro-row { gap: 2.6cqw; left: 1cqw; }
+.intro-phone { width: 15.5cqw; }
+@media (max-width: 999px) {
+  .intro-row-wrap { height: auto; max-height: 46vh; }
+  .intro-phone { width: 15.5cqw; }
+}

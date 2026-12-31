@@ -19,7 +19,7 @@ export function IntroRow() {
       <motion.div
         className="intro-row"
         initial={false}
-        animate={active ? { rotateY: -32, x: "0%", opacity: 1 } : { rotateY: -55, x: "10%", opacity: 0 }}
+        animate={active ? { rotateY: 30, x: "0%", opacity: 1 } : { rotateY: 52, x: "8%", opacity: 0 }}
         transition={{ type: "spring", stiffness: 60, damping: 18, mass: 1.1 }}
       >
         {ROW.map((name, i) => (

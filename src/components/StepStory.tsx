@@ -6,8 +6,7 @@ import { usePanel } from "../lib/panelContext";
 /*
  * How it works, as a pinned scroll story inside its panel. The section is tall
  * and its content stays in the frame while the panel scrolls: a large phone on the left changes screen,
- * the three steps on the right highlight one by one, a rail of markers on the
- * far left shows where you are, the tick ring behind the phone fills up, and
+ * the three steps on the right highlight one by one, the tick ring behind the phone fills up, and
  * soft blurred words drift behind everything. Without script, step one shows
  * and all three steps are readable.
  */
@@ -50,13 +49,6 @@ export function StepStory() {
           <motion.span style={{ x: textX2 }}>Face scan</motion.span>
         </div>
 
-        <ol className="story-rail" aria-hidden="true">
-          {STEPS.map((s, i) => (
-            <li key={s.screen} className={i === active ? "is-active" : i < active ? "is-done" : undefined}>
-              <span>{i + 1}</span>
-            </li>
-          ))}
-        </ol>
 
         <div className="wrap story-grid">
           <div className="story-visual">
@@ -102,7 +94,7 @@ export function StepStory() {
                   animate={{ scale: i === active ? 1 : 0.97 }}
                   transition={{ type: "spring", stiffness: 260, damping: 26 }}
                 >
-                  <span className="story-step-num" aria-hidden="true">{i + 1}</span>
+                  <span className="story-step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <strong>{s.label}</strong>
                     <p>{s.text}</p>

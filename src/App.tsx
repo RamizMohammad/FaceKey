@@ -30,13 +30,36 @@ export function App({ route }: { route: Route }) {
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    window.addEventListener("popstate", fromHash);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      window.removeEventListener("popstate", fromHash);
+    };
   }, []);
 
   // Wheel, swipe and keys move panels without adding history entries.
   const goTo = useCallback((k: number) => {
     setIndex(k);
     window.history.replaceState(null, "", `#${PANELS[k].id}`);
+  }, []);
+
+  // Links to a panel (#home, #how, #technical...) move straight to it and add a
+  // history entry, so Back returns to the previous panel. The browser's own jump
+  // to the anchor is skipped, because the frame itself never scrolls.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement | null)?.closest("a");
+      const href = a?.getAttribute("href");
+      if (!href || !href.startsWith("#")) return;
+      const k = panelIndexForHash(href);
+      if (k < 0) return;
+      e.preventDefault();
+      setIndex(k);
+      if (window.location.hash !== href) window.history.pushState(null, "", href);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   // Move focus to the new panel, so keyboard and screen reader users land in it.
@@ -82,7 +105,13 @@ export function App({ route }: { route: Route }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header current={PANELS[index].page} tone={PANELS[index].id === "home" ? "dark" : "auto"} />
+        <Header
+          current={PANELS[index].page}
+          tone={PANELS[index].id === "home" ? "dark" : "auto"}
+          position={index}
+          total={PANELS.length}
+          sectionLabel={PANELS[index].label}
+        />
         <main id="main" className="shell-main">
           <Deck index={index} onChange={goTo} panels={panels} />
         </main>

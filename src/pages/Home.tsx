@@ -28,7 +28,7 @@ export function IntroPanel() {
     <section className="intro" aria-labelledby="hero-title">
       <div className="wrap intro-grid">
         <div className="intro-text">
-          <span className="pill pill-on-cobalt">In development. Not on Google Play yet.</span>
+          <p className="intro-status">In development. Not on Google Play yet.</p>
           <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
           <p className="lede">
             FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.

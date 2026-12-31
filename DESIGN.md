@@ -120,6 +120,13 @@ The whole site is a single page in a fixed frame: the browser page never scrolls
 - Scrollbars inside panels are thin and quiet (hidden on the intro), and the section pager is a clean pill clear of them.
 - Secondary text on navy is lighter for contrast, headings are tighter, and sections have a steadier spacing rhythm.
 
+## UX pass
+
+- No dot or pill "stamps": the status line is plain small text, the dot pager is gone, the step numbers in How it works are plain type, and the note has an accent bar instead of a round badge.
+- Where you are: a slim progress bar runs along the bottom of the header and fills as you move through the six panels, and on wide screens a counter beside the logo reads, for example, "02/06 How it works". The top navigation still marks the current page.
+- Moving: one deliberate wheel gesture moves one panel. A gesture counts only after a clear push, trackpad momentum after it is ignored, panels can't change more than once every 0.9 seconds, and reaching the end of a long panel never carries straight on into the next one. Swipes must be clearly vertical; a held key moves only once. Every link to a panel, including the intro buttons, moves straight to it, and Back returns to the previous panel.
+- Intro phones are sized from their column, so the whole row fits at every width, and the row now recedes to the right as intended.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.
