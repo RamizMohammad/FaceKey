@@ -8,14 +8,14 @@ import { Screen } from "./Device";
  * Titles and lines come from the app walkthrough.
  */
 const ITEMS: { name: string; title: string; text: string; dark?: string }[] = [
-  { name: "scan-circle", title: "Scan", text: "One look, then one slow circle. The ring lights up as the head turns." },
-  { name: "home", title: "Unlock window", text: "Home shows how long is left. Lock now ends it at once." },
-  { name: "signin-circle", title: "Sign in", text: "Signing in uses the same slow circle. The site is named at the top." },
-  { name: "signin-done", title: "Matched", text: "A green ring means it matched. FaceKey then goes back to the site." },
-  { name: "paused", title: "Paused", text: "Three misses and it pauses. Only a fingerprint or PIN turns it back on." },
-  { name: "passkeys", title: "Passkeys", text: "Each passkey says where it lives." },
-  { name: "settings-light", title: "Settings", text: "Light, dark, or whatever the phone uses.", dark: "settings-dark" },
-  { name: "consent", title: "Consent", text: "Consent comes before the camera." },
+  { name: "scan-circle", title: "Face scan", text: "Look straight, then move your head once around in a circle." },
+  { name: "home", title: "Unlock window", text: "Home shows how many minutes of face unlock are left. Lock now ends it at once." },
+  { name: "signin-circle", title: "Sign in", text: "Signing in uses the same slow circle, and the site’s name is shown at the top." },
+  { name: "signin-done", title: "Signed in", text: "A green ring means your face matched, and FaceKey takes you back to the site." },
+  { name: "paused", title: "Paused", text: "After three missed tries, face unlock pauses until you use your fingerprint or PIN." },
+  { name: "passkeys", title: "Passkeys", text: "Every passkey on the phone, with the site it belongs to and when it was last used." },
+  { name: "settings-light", title: "Settings", text: "Face unlock, theme and app settings, including Delete face data.", dark: "settings-dark" },
+  { name: "consent", title: "Consent", text: "FaceKey asks for your agreement before the first face scan." },
 ];
 
 const spring = { type: "spring" as const, stiffness: 170, damping: 24, mass: 0.9 };
@@ -36,14 +36,14 @@ export function ScreenCarousel() {
       <div className="wrap carousel-head">
         <h2 className="eyebrow" id="carousel-label">Inside the app</h2>
         <div className="carousel-title" aria-live="polite" aria-atomic="true">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={current.title}
               className="carousel-title-text"
-              initial={{ y: "105%", opacity: 0 }}
+              initial={{ y: "60%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
-              exit={{ y: "-105%", opacity: 0 }}
-              transition={{ type: "spring", stiffness: 220, damping: 28 }}
+              exit={{ y: "-60%", opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               {current.title}
             </motion.p>
@@ -56,7 +56,7 @@ export function ScreenCarousel() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
           >
             {current.text}
           </motion.p>

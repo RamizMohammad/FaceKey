@@ -1614,3 +1614,19 @@ html:not(.js) .deck-panel {
   }
   .menu-sheet-brand svg { width: 26px; height: 26px; }
 }
+
+/* Inside the app titles: always whole, sized from the heading's own width */
+.carousel-head { container-type: inline-size; }
+.carousel-title {
+  position: static; width: 100%; height: auto; overflow: visible;
+  font-size: min(4.75rem, 7.2cqw); min-height: 1.1em;
+  display: grid; place-items: center;
+}
+.carousel-title-text {
+  position: static !important; grid-area: 1 / 1;
+  width: auto; max-width: 100%; white-space: nowrap;
+  line-height: 1.05; padding-bottom: 0.04em;
+}
+@media (max-width: 699px) {
+  .carousel-title { font-size: min(3rem, 10.5cqw); }
+}

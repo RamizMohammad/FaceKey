@@ -145,6 +145,7 @@ Reduced motion: the row stops bobbing, the story is no longer pinned and every s
 - The eyebrow, the big sliding title and its line sit centred in their own row above the phones, so nothing ever covers them. The title is sized to stay on one line.
 - Five phones stand on one baseline (three on phones), sized from the space left on screen so the whole panel fits at 1366 × 768 and 1920 × 1080. The chosen one is only slightly larger, the others are full colour, and the outer pair fades a little.
 - The counter and arrows sit centred under the row. The blurred wordmark behind this panel is gone.
+- Titles are one or two words (Face scan, Unlock window, Sign in, Signed in, Paused, Passkeys, Settings, Consent), sized from the heading's own width so the whole word always shows on one line. Each title fades out before the next fades in, so quick clicks never leave a half-swapped or clipped title.
 
 ## Colour and navigation (current)
 
