@@ -49,7 +49,7 @@ function Letter({ ch, index, pointer, enabled }: {
   );
 }
 
-export function KineticHeading({ text, id }: { text: string; id?: string }) {
+export function KineticHeading({ text, id, highlight = [] }: { text: string; id?: string; highlight?: number[] }) {
   const reduced = useReducedMotionPref();
   const fine = useFinePointer();
   const [mounted, setMounted] = useState(false);
@@ -73,7 +73,7 @@ export function KineticHeading({ text, id }: { text: string; id?: string }) {
     >
       {words.map((w, wi) => (
         <Fragment key={wi}>
-          <span className="kinetic-word" aria-hidden="true">
+          <span className={highlight.includes(wi) ? "kinetic-word is-highlight" : "kinetic-word"} aria-hidden="true">
             {Array.from(w).map((ch) => {
               const n = i++;
               return <Letter key={n} ch={ch} index={n} pointer={pointer} enabled={enabled} />;

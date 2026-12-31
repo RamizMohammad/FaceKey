@@ -1213,3 +1213,110 @@ html:not(.js) .deck-panel {
   .intro-row-wrap { height: auto; max-height: 46vh; }
   .intro-phone { width: 15.5cqw; }
 }
+
+/* =====================================================================
+   Landing page: one hero phone with the filling ring and two screens
+   fanned behind, balanced headline, one primary action, a facts strip
+   and a calm note.
+   ===================================================================== */
+
+.intro {
+  background:
+    radial-gradient(38% 52% at 74% 44%, rgba(27, 69, 214, 0.62), transparent 72%),
+    linear-gradient(180deg, #050a1c 0%, #071029 100%);
+  justify-content: center;
+}
+.intro-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-top: clamp(16px, 3vh, 40px);
+  padding-bottom: clamp(16px, 3vh, 32px);
+}
+@media (min-width: 1000px) {
+  .intro-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+}
+
+/* Headline */
+.intro h1 {
+  font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4.75rem);
+  letter-spacing: -0.038em; line-height: 1.02;
+  max-width: 14ch; margin: 14px 0 20px;
+  text-wrap: balance;
+}
+.kinetic-word.is-highlight .kinetic-magnet { color: #a9bcff; }
+.intro .lede { max-width: 36ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+.intro-status { color: rgba(255, 255, 255, 0.78); font-weight: 600; letter-spacing: 0.02em; }
+
+/* Actions: one primary, one quiet */
+.intro .btn-row { align-items: center; gap: 8px 20px; margin-top: 30px; }
+.btn-quiet {
+  color: rgba(255, 255, 255, 0.9); background: none; border: 0; padding-left: 6px; padding-right: 6px;
+  min-height: 48px; border-radius: 10px;
+}
+.btn-quiet span { display: inline-block; transition: transform var(--t-med) var(--ease-spring); }
+.btn-quiet:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.btn-quiet:hover span { transform: translateX(4px); }
+.btn-quiet:active { transform: translateY(1px); opacity: 0.85; }
+.intro .hero-meta { margin-top: 22px; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+
+/* Hero visual */
+.hero-visual {
+  position: relative; justify-self: center;
+  width: min(100%, 540px, calc((var(--deck-h, 100dvh) - var(--header-h, 72px)) * 0.6));
+  aspect-ratio: 1 / 1;
+}
+@media (max-width: 999px) { .hero-visual { width: min(100%, 360px); } }
+.hero-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero-ring line { stroke-linecap: round; }
+.hero-ring .on { stroke: #8faaff; }
+.hero-ring .off { stroke: rgba(255, 255, 255, 0.16); }
+@keyframes tick-fill { from { stroke: rgba(255, 255, 255, 0.16); } to { stroke: #8faaff; } }
+@keyframes ring-spin { to { rotate: 360deg; } }
+.js .hero-ring { animation: ring-spin 140s linear infinite; }
+.js .hero-ring .on { animation: tick-fill 500ms var(--ease-out) both; animation-delay: calc(350ms + var(--i) * 26ms); }
+
+.hero-back { position: absolute; inset: 0; }
+.hero-back-phone {
+  position: absolute; top: 50%; height: 60%; aspect-ratio: 600 / 1309;
+  opacity: 0.5; filter: saturate(0.85);
+}
+.hero-back-phone .device, .hero-front .device { height: 100%; }
+.hero-back-phone .device img, .hero-front .device img { height: 100%; width: 100%; }
+.hero-back-phone.is-left { left: 17%; translate: 0 -50%; rotate: -11deg; }
+.hero-back-phone.is-right { right: 17%; translate: 0 -50%; rotate: 11deg; }
+.hero-front {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  height: 76%; aspect-ratio: 600 / 1309; z-index: 2;
+}
+.hero-front .device {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 30px 60px -18px rgba(2, 6, 24, 0.8),
+    0 0 0 1px rgba(143, 170, 255, 0.12);
+}
+
+/* Facts strip and note */
+.intro-bottom { padding-bottom: clamp(20px, 4vh, 40px); }
+.facts {
+  list-style: none; margin: 0; padding: 0; max-width: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.facts li { margin: 0; padding: 16px 16px 16px 0; display: flex; flex-direction: column; gap: 2px; }
+.facts strong { font-family: var(--font-head); font-weight: 600; font-size: 1rem; color: #ffffff; letter-spacing: -0.01em; }
+.facts span { font-size: 0.875rem; color: rgba(255, 255, 255, 0.72); line-height: 1.45; }
+@media (min-width: 900px) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts li + li { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+}
+.intro-note {
+  margin-top: 6px; padding: 14px 18px; max-width: none;
+  border-left: 3px solid #8faaff; border-radius: 4px 12px 12px 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.intro-note p { margin: 0; max-width: 80ch; color: rgba(255, 255, 255, 0.9); font-size: 0.9375rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-ring, .js .hero-ring .on { animation: none; }
+}

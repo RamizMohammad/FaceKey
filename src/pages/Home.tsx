@@ -1,5 +1,5 @@
 import { KineticHeading } from "../components/KineticHeading";
-import { IntroRow } from "../components/IntroRow";
+import { HeroPhone } from "../components/HeroPhone";
 import { StepStory } from "../components/StepStory";
 import { ScreenCarousel } from "../components/ScreenCarousel";
 import { Reveal } from "../components/Reveal";
@@ -22,14 +22,21 @@ const PAGES = [
   },
 ];
 
-/** Panel 1: the intro. Text on the left, the app screens lined up on the right. */
+const FACTS = [
+  { title: "Android 14 or later", text: "A front camera and a screen lock." },
+  { title: "Runs on your phone", text: "Your face is processed on your phone." },
+  { title: "45-minute unlock window", text: "After your fingerprint or PIN." },
+  { title: "No account, no ads", text: "And no tracking of its own." },
+];
+
+/** Panel 1: the landing. Headline and actions on the left, the app on the right, key facts and the note below. */
 export function IntroPanel() {
   return (
     <section className="intro" aria-labelledby="hero-title">
       <div className="wrap intro-grid">
         <div className="intro-text">
           <p className="intro-status">In development. Not on Google Play yet.</p>
-          <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
+          <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" highlight={[3, 4]} />
           <p className="lede">
             FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.
           </p>
@@ -37,34 +44,40 @@ export function IntroPanel() {
             <a className="btn btn-light" href="#how">
               How it works
             </a>
-            <a className="btn btn-ghost-light" href="#technical">
-              Technical details
+            <a className="btn btn-quiet" href="#technical">
+              Technical details <span aria-hidden="true">→</span>
             </a>
           </div>
           <p className="hero-meta">For Android 14 and later. Made by Loopax Technologies.</p>
         </div>
-        <IntroRow />
+        <HeroPhone />
+      </div>
+
+      <div className="wrap intro-bottom">
+        <ul className="facts">
+          {FACTS.map((f) => (
+            <li key={f.title}>
+              <strong>{f.title}</strong>
+              <span>{f.text}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="intro-note" role="note">
+          <p>
+            A face scan is less secure than a fingerprint. That is why it only works for a limited time after you use
+            your fingerprint or PIN.
+          </p>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Panel 2: how it works, the note, and links to the other pages. */
+/** Panel 2: how it works, and links to the other pages. */
 export function HowPanel() {
   return (
     <>
       <StepStory />
-
-      <div className="wrap note-wrap">
-        <Reveal>
-          <div className="note" role="note">
-            <p>
-              A face scan is less secure than a fingerprint. That is why it only works for a limited time after you use
-              your fingerprint or PIN.
-            </p>
-          </div>
-        </Reveal>
-      </div>
 
       <section className="section" aria-labelledby="more-title">
         <div className="wrap">

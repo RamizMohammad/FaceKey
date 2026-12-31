@@ -127,6 +127,15 @@ The whole site is a single page in a fixed frame: the browser page never scrolls
 - Moving: one deliberate wheel gesture moves one panel. A gesture counts only after a clear push, trackpad momentum after it is ignored, panels can't change more than once every 0.9 seconds, and reaching the end of a long panel never carries straight on into the next one. Swipes must be clearly vertical; a held key moves only once. Every link to a panel, including the intro buttons, moves straight to it, and Back returns to the previous panel.
 - Intro phones are sized from their column, so the whole row fits at every width, and the row now recedes to the right as intended.
 
+## Landing page
+
+- **Hero visual:** one large phone with the countdown home screen, the 72-tick ring around it filling tick by tick on arrival and turning very slowly, and two screens (scan and passkey list) fanned behind at smaller size and half opacity. The layers drift by different amounts with the pointer, and nothing leaves its square box, which is sized from the panel's height so it fits at 1366 × 768.
+- **Headline:** balanced line breaks with no lone word, tighter tracking, and "your face" in light cobalt. The supporting sentence keeps to about 36 characters a line.
+- **Actions:** How it works is the one primary button; Technical details is a quiet text link with an arrow. The Android and Loopax line is quiet meta text.
+- **Facts strip:** Android 14 or later, Runs on your phone, 45-minute unlock window, No account, no ads, each with one short line from the prompt, divided by hairlines and no badges.
+- **Note:** the face-scan warning sits under the facts as a calm callout with a cobalt edge.
+- **Background:** one cobalt glow behind the phone over deep navy, with light grain.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.
