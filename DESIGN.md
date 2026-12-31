@@ -182,3 +182,7 @@ The FaceKey logo is the outline mark alone: a rounded-square face with two uprig
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.
+
+## Inside the app layout (fix)
+
+The panel is one column the height of the screen: heading, phone row, then counter and arrows. The heading block is full width (max 56rem) and centred; its title is sized from the screen with `clamp(1.75rem, min(0.5rem + 6.5vw, 10vh), 5.5rem)` and never wraps, and the caption wraps within 40rem. The phone row takes whatever height is left (minimum 200px, 240px on phones), so the counter and arrows always stay on screen. An earlier rule sized the title from the heading's own width, which made the heading shrink to nothing; it is removed.

@@ -1615,22 +1615,6 @@ html:not(.js) .deck-panel {
   .menu-sheet-brand svg { width: 26px; height: 26px; }
 }
 
-/* Inside the app titles: always whole, sized from the heading's own width */
-.carousel-head { container-type: inline-size; }
-.carousel-title {
-  position: static; width: 100%; height: auto; overflow: visible;
-  font-size: min(4.75rem, 7.2cqw); min-height: 1.1em;
-  display: grid; place-items: center;
-}
-.carousel-title-text {
-  position: static !important; grid-area: 1 / 1;
-  width: auto; max-width: 100%; white-space: nowrap;
-  line-height: 1.05; padding-bottom: 0.04em;
-}
-@media (max-width: 699px) {
-  .carousel-title { font-size: min(3rem, 10.5cqw); }
-}
-
 /* Logo: outline mark only, white on dark and blue surfaces, cobalt on light ones */
 .brand svg { width: 30px; height: 30px; border-radius: 0; box-shadow: none !important; color: #1b45d6; }
 .site-header.on-dark .brand svg { color: #ffffff; }
@@ -1638,4 +1622,52 @@ html:not(.js) .deck-panel {
 .menu-sheet-brand svg { color: #1b45d6; }
 @media (prefers-color-scheme: dark) {
   .brand svg, .footer-brand svg, .menu-sheet-brand svg { color: #ffffff; }
+}
+
+/* =====================================================================
+   Inside the app layout: a column of heading, phone row and controls
+   that fills exactly one screen. The heading has a real width (it used
+   to shrink to nothing), the title is sized from the screen, the phone
+   row takes the space that is left, and the counter and arrows always
+   stay on screen.
+   ===================================================================== */
+
+.carousel-head {
+  container-type: normal;
+  width: 100%; max-width: 56rem; margin-inline: auto;
+  align-self: center; flex: none;
+}
+.carousel-title {
+  position: static; width: 100%; height: auto; overflow: visible;
+  font-size: clamp(1.75rem, min(0.5rem + 6.5vw, 10vh), 5.5rem);
+  min-height: 1.1em; display: grid; place-items: center;
+}
+.carousel-title-text {
+  position: static !important; grid-area: 1 / 1;
+  width: auto; max-width: none; white-space: nowrap;
+  line-height: 1.05; padding-bottom: 0.04em;
+}
+.carousel-text {
+  width: 100%; max-width: 40rem; margin: 10px auto 0;
+  min-height: 3em; line-height: 1.5; white-space: normal;
+}
+
+.js [data-panel="inside"] .panel-scroll { display: flex; flex-direction: column; }
+.js [data-panel="inside"] .panel-body { flex: 1 0 auto; }
+.js .carousel {
+  flex: none; width: 100%;
+  height: var(--deck-h, 100dvh); min-height: 540px;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding-top: calc(var(--header-h, 72px) + clamp(12px, 3vh, 32px));
+  padding-bottom: clamp(14px, 3vh, 32px);
+}
+.js .carousel-stage {
+  flex: 1 1 0; height: auto; min-height: 200px;
+  margin-top: clamp(8px, 2vh, 20px);
+}
+.carousel-controls { flex: none; }
+
+@media (max-width: 699px) {
+  .js .carousel-stage { min-height: 240px; }
+  .carousel-text { font-size: 0.9375rem; }
 }
