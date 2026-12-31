@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- 72-tick ring around the circular camera window. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="@dimen/ring_size" android:layout_height="@dimen/ring_size" android:layout_gravity="center_horizontal">
-    <com.loopax.facekey.ui.CircleCameraView android:id="@+id/camera" android:layout_width="@dimen/camera_size"
-        android:layout_height="@dimen/camera_size" android:layout_gravity="center" />
-    <com.loopax.facekey.ui.TickRingView android:id="@+id/ring" android:layout_width="match_parent" android:layout_height="match_parent" />
-</FrameLayout>

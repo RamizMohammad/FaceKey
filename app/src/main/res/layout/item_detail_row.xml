@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/FK.Row" android:background="@null" android:minHeight="58dp">
-    <TextView android:id="@+id/label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.FK.Body" android:textColor="@color/fk_on_surface_variant" />
-    <TextView android:id="@+id/value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp"
-        android:layout_weight="1" android:gravity="end" android:textAppearance="@style/TextAppearance.FK.Strong" android:textColor="@color/fk_on_surface" />
-</LinearLayout>
