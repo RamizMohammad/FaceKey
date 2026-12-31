@@ -1,19 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { routes, type RouteKey } from "../lib/routes";
-import { flatRing } from "../lib/ring";
-
-const MARK = flatRing(112, 160);
-
-export function Mark() {
-  return (
-    <svg viewBox="0 0 340 340" strokeWidth={16} strokeLinecap="round" aria-hidden="true" focusable="false">
-      {MARK.map((t, i) => (
-        <line key={i} className={t.on ? "on" : "off"} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
-      ))}
-    </svg>
-  );
-}
+import { Logo } from "./Logo";
 
 /*
  * Navigation bar: a solid, frosted bar with the FaceKey mark on the left and
@@ -63,7 +51,7 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
       <div className="wrap header-row">
         <div className="brand-group">
           <a className="brand" href="/#home">
-            <Mark />
+            <Logo />
             <span>FaceKey</span>
           </a>
           {position !== undefined && total !== undefined && (
@@ -127,6 +115,10 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
           >
+            <p className="menu-sheet-brand">
+              <Logo />
+              <span>FaceKey</span>
+            </p>
             <ul>
               {routes.map((r) => (
                 <li key={r.key}>

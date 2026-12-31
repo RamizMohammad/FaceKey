@@ -164,6 +164,19 @@ Nav bar: a solid frosted bar (deep navy over the Home panel) with the mark and n
 
 Contrast (AA): white on electric 5.2:1, white on the Inside panel 8.6:1, light text #DBE6FF on it 6.5:1+, cyan #67E8F9 on navy 11:1, cyan ink on light tints 4.9:1, green ink on white 5:1.
 
+## Logo
+
+The FaceKey logo is a white rounded-square face, two upright eyes and a gentle smile, on a cobalt (#1B45D6) tile. It is redrawn as SVG from the original PNG (kept at public/logo/facekey-logo-original.png) and used in the nav bar, the mobile menu and the footer, and as the favicon and app icons.
+
+| File | Use |
+|---|---|
+| public/logo/facekey-logo.svg, public/favicon.svg | Cobalt tile with white mark |
+| public/logo/facekey-mark-white.svg | Mark alone in white, for dark backgrounds |
+| public/logo/facekey-mark-cobalt.svg | Mark alone in cobalt, for light backgrounds |
+| public/favicon-16.png, favicon-32.png | Browser tab icons |
+| public/apple-touch-icon.png | 180 px, square, for iOS home screens |
+| public/icon-192.png, icon-512.png | App icon sizes |
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

@@ -1,8 +1,15 @@
+import { Logo } from "./Logo";
+
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-row">
-        <p>Loopax Technologies</p>
+        <p className="footer-brand">
+          <Logo />
+          <span>
+            <strong>FaceKey</strong> by Loopax Technologies
+          </span>
+        </p>
         <div className="footer-links">
           <p>
             Contact: <span className="placeholder">[CONTACT EMAIL]</span>
