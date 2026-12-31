@@ -72,7 +72,9 @@ function Panel({
       style={{ zIndex: active ? 2 : 1, pointerEvents: active ? "auto" : "none" }}
     >
       <div className="panel-scroll" ref={scroller} tabIndex={-1}>
-        <PanelContext.Provider value={ctx}>{children}</PanelContext.Provider>
+        <PanelContext.Provider value={ctx}>
+          <div className="panel-body">{children}</div>
+        </PanelContext.Provider>
       </div>
     </motion.section>
   );

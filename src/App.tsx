@@ -72,25 +72,10 @@ export function App({ route }: { route: Route }) {
 
   const panels = {
     home: <IntroPanel />,
-    how: (
-      <>
-        <HowPanel />
-        <Footer />
-      </>
-    ),
+    how: <HowPanel />,
     inside: <InsidePanel />,
-    technical: (
-      <>
-        <Technical />
-        <Footer />
-      </>
-    ),
-    promise: (
-      <>
-        <PromisePage />
-        <Footer />
-      </>
-    ),
+    technical: <Technical />,
+    promise: <PromisePage />,
     privacy: (
       <>
         <Privacy />

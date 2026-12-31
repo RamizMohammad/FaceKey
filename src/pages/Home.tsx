@@ -79,7 +79,7 @@ export function HowPanel() {
     <>
       <StepStory />
 
-      <section className="section" aria-labelledby="more-title">
+      <section className="section panel-end" aria-labelledby="more-title">
         <div className="wrap">
           <Reveal className="section-head">
             <p className="eyebrow">More about FaceKey</p>
@@ -94,7 +94,7 @@ export function HowPanel() {
                   </h3>
                   <p>{p.text}</p>
                   <span className="go" aria-hidden="true">
-                    Read more
+                    Read more <span className="go-arrow">→</span>
                   </span>
                 </li>
               ))}

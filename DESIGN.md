@@ -136,6 +136,14 @@ The whole site is a single page in a fixed frame: the browser page never scrolls
 - **Note:** the face-scan warning sits under the facts as a calm callout with a cobalt edge.
 - **Background:** one cobalt glow behind the phone over deep navy, with light grain.
 
+## Placement pass
+
+- Each panel's content sits in the middle of the frame (below the header) when it is shorter than the frame, and starts at the top and scrolls inside when it is taller.
+- The Read the details cards are equal height, with identical padding and the "Read more →" link pinned to the bottom of each card.
+- No focus ring or edge line on the panels themselves; focus rings stay on links and buttons.
+- The footer, with the wordmark, is the end of the last panel (Privacy policy), and the wordmark is sized to fit fully at every width.
+- The progress bar runs along a faint track on the header's bottom edge, as one piece with it.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

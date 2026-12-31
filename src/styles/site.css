@@ -1320,3 +1320,55 @@ html:not(.js) .deck-panel {
 @media (prefers-reduced-motion: reduce) {
   .js .hero-ring, .js .hero-ring .on { animation: none; }
 }
+
+/* =====================================================================
+   Placement pass: content centred in each panel, equal-height cards,
+   no stray edge lines, footer that fits.
+   ===================================================================== */
+
+/* Panels: no focus ring or edge line on the panel itself */
+.panel-scroll:focus, .panel-scroll:focus-visible { outline: none; box-shadow: none; }
+
+/* Each panel's content sits in the middle of the frame when it is shorter
+   than the frame, and starts at the top (and scrolls) when it is taller. */
+.js .panel-scroll { display: flex; flex-direction: column; }
+.js .panel-body { width: 100%; flex: none; margin-block: auto; display: flex; flex-direction: column; }
+.js [data-panel="home"] .panel-body,
+.js [data-panel="inside"] .panel-body { min-height: 100%; margin-block: 0; }
+.js .intro, .js .carousel { flex: 1; }
+.js [data-panel="inside"] .panel-scroll { display: flex; }
+
+/* The links section at the end of How it works fills the frame and is centred */
+.js .panel-end {
+  min-height: var(--deck-h, 100dvh);
+  display: flex; align-items: center;
+  padding-top: calc(var(--header-h, 72px) + 32px); padding-bottom: 48px;
+}
+.panel-end > .wrap { width: 100%; }
+
+/* Cards: equal height, link pinned to the bottom, identical padding */
+.cards { align-items: stretch; }
+.cards > li { display: flex; }
+.card { display: flex; flex-direction: column; width: 100%; padding: 28px; }
+.card h3 { margin: 0 0 10px; }
+.card p { margin: 0; }
+.card .go { margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 6px; }
+.card .go::after { content: none; }
+.go-arrow { display: inline-block; transition: transform var(--t-med) var(--ease-spring); }
+.card:hover .go-arrow { transform: translateX(4px); }
+.card:hover { transform: translateY(-2px); }
+.cards > li > .card, .cards > li.card { height: 100%; }
+
+/* Progress bar: one piece with the header's bottom edge */
+.js .shell .site-header { border-bottom-color: transparent !important; }
+.js .site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: color-mix(in srgb, var(--line) 80%, transparent); pointer-events: none;
+}
+.site-header.on-dark::after { background: rgba(255, 255, 255, 0.08); }
+.js .section-progress { bottom: -1px; height: 2px; z-index: 1; }
+
+/* Footer: part of the last panel, wordmark sized to fit fully */
+.site-footer { overflow: visible; }
+.site-footer .wrap:last-child { padding-bottom: clamp(16px, 3vw, 32px); }
+.wordmark { width: clamp(260px, 72vw, 1080px); max-width: 100%; height: auto; margin: 8px 0 0; }
