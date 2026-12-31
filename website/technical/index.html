@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical details · FaceKey</title>
+  <meta name="description" content="How FaceKey works: requirements, passkeys, the face scan, what is stored on the phone, network connections, open components and known limits.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InterTight-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">FaceKey</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../technical/" aria-current="page">Technical details</a></li>
+          <li><a href="../promise/">Our promise</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Technical details</h1>
+        <p class="lede">FaceKey 0.1.0 (com.loopax.facekey). In development. Not on Google Play yet.</p>
+      </div>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#passkeys">Passkeys</a></li>
+          <li><a href="#face-accepted">When your face is accepted</a></li>
+          <li><a href="#face-scan">Face scan</a></li>
+          <li><a href="#stored">What is stored on the phone</a></li>
+          <li><a href="#who-can-ask">Which apps and sites can ask for a passkey</a></li>
+          <li><a href="#network">Network connections</a></li>
+          <li><a href="#components">Open components</a></li>
+          <li><a href="#limits">Known limits</a></li>
+        </ol>
+      </nav>
+
+      <section aria-labelledby="requirements">
+        <h2 id="requirements">Requirements</h2>
+        <p>Android 14 (API 34) or later, a front camera, and a screen lock.</p>
+      </section>
+
+      <section aria-labelledby="passkeys">
+        <h2 id="passkeys">Passkeys</h2>
+      <div class="table-wrap" role="region" aria-label="Passkeys" tabindex="0">
+        <table>
+          <caption class="sr-only">Passkeys</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standard</th><td>WebAuthn passkeys through Android Credential Manager</td></tr>
+            <tr><th scope="row">Algorithm</th><td>ES256</td></tr>
+            <tr><th scope="row">Private keys</th><td>Created in Android Keystore, in StrongBox where the phone has it. They cannot be exported</td></tr>
+            <tr><th scope="row">Attestation</th><td>None</td></tr>
+            <tr><th scope="row">Sync and backup</th><td>None. Passkeys stay on the phone that created them</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section aria-labelledby="face-accepted">
+        <h2 id="face-accepted">When your face is accepted</h2>
+      <div class="table-wrap" role="region" aria-label="When your face is accepted" tabindex="0">
+        <table>
+          <caption class="sr-only">When your face is accepted</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unlock window</th><td>Starts after a fingerprint or PIN. 45 minutes by default; can be 15, 30, 45, 60 or 120</td></tr>
+            <tr><th scope="row">Face success</th><td>Does not extend the window</td></tr>
+            <tr><th scope="row">Failed tries</th><td>Three in a row end the window</td></tr>
+            <tr><th scope="row">Restart</th><td>Ends the window</td></tr>
+            <tr><th scope="row">No screen lock</th><td>Face unlock is off</td></tr>
+            <tr><th scope="row">Lock now</th><td>Ends the window at any time</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p>FaceKey itself enforces these rules. The passkey’s Keystore key is not tied to Android’s own fingerprint check, because that would stop a face scan from unlocking it.</p>
+      </section>
+
+      <section aria-labelledby="face-scan">
+        <h2 id="face-scan">Face scan</h2>
+        <ol>
+          <li>Look straight at the camera.</li>
+          <li>Move your head in a circle. FaceKey compares your face from several angles with the saved scan.</li>
+          <li>Look straight again. A separate check estimates whether it is seeing a real face or a photo or screen.</li>
+        </ol>
+        <p>The scan pauses if it is too dark, or if the phone is too near, too far or at the wrong angle. All of this runs on the phone.</p>
+      </section>
+
+      <section aria-labelledby="stored">
+        <h2 id="stored">What is stored on the phone</h2>
+      <div class="table-wrap" role="region" aria-label="What is stored on the phone" tabindex="0">
+        <table>
+          <caption class="sr-only">What is stored on the phone</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">How it is stored</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Face template: numbers that describe your face, not photos</th><td>Encrypted with AES-256-GCM, using a key held in Android Keystore</td></tr>
+            <tr><th scope="row">Passkey private keys</th><td>Android Keystore</td></tr>
+            <tr><th scope="row">Passkey list: site, username, display name, date created, date last used</th><td>The app’s private storage</td></tr>
+            <tr><th scope="row">Your settings</th><td>The app’s private storage</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p>App data is excluded from Android backup and from transfer to a new phone.</p>
+      </section>
+
+      <section aria-labelledby="who-can-ask">
+        <h2 id="who-can-ask">Which apps and sites can ask for a passkey</h2>
+        <ul>
+          <li>Browsers must be on Google’s published list of trusted browsers.</li>
+          <li>Other apps must be named in the website’s own assetlinks.json file.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="network">
+        <h2 id="network">Network connections</h2>
+      <div class="table-wrap" role="region" aria-label="Network connections" tabindex="0">
+        <table>
+          <caption class="sr-only">Network connections</caption>
+          <thead><tr><th scope="col">Connects to</th><th scope="col">Why</th><th scope="col">What is sent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Google</th><td>To download the list of trusted browsers</td><td>A normal web request</td></tr>
+            <tr><th scope="row">The website a passkey belongs to</th><td>To check that an app is linked to that site</td><td>A normal web request for its public assetlinks.json file</td></tr>
+            <tr><th scope="row">Google, through the MediaPipe library</th><td>Google’s library reports how it is performing</td><td>Technical usage and performance data. Never camera images or your face</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p>A normal web request shows your IP address to the server that receives it.</p>
+      </section>
+
+      <section aria-labelledby="components">
+        <h2 id="components">Open components</h2>
+      <div class="table-wrap" role="region" aria-label="Open components" tabindex="0">
+        <table>
+          <caption class="sr-only">Open components</caption>
+          <thead><tr><th scope="col">Component</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MediaPipe Face Landmarker</th><td>Finding the face and its angle</td><td>Apache 2.0</td></tr>
+            <tr><th scope="row">MobileFaceNet</th><td>Comparing faces</td><td>MIT</td></tr>
+            <tr><th scope="row">MiniFASNet (Silent-Face-Anti-Spoofing)</th><td>Telling a real face from a photo or screen</td><td>Apache 2.0</td></tr>
+            <tr><th scope="row">Inter and Inter Tight</th><td>Fonts</td><td>SIL Open Font License</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">Known limits</h2>
+        <ul>
+          <li>Face unlock is less secure than a fingerprint. It is not the same as Face ID, which uses a depth sensor; FaceKey uses the ordinary front camera.</li>
+          <li>The photo and screen check can make mistakes. It is not designed to stop masks.</li>
+          <li>A close relative or someone who looks very like you may be able to pass.</li>
+          <li>If you lose the phone or uninstall FaceKey, its passkeys are gone. Keep a second way to sign in to every site.</li>
+          <li>You cannot use a FaceKey passkey to sign in on another device with a QR code.</li>
+          <li>FaceKey has not been independently audited or certified.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Loopax Technologies</p>
+      <p>Contact: <span class="placeholder">[CONTACT EMAIL]</span></p>
+      <p><a href="../privacy/">Privacy policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
