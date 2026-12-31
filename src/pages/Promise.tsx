@@ -26,7 +26,7 @@ export function PromisePage() {
       <div className="wrap promise-wrap">
         <div className="promise-grid">
           <Reveal>
-            <section className="panel" aria-labelledby="we-promise">
+            <section className="promise-card" aria-labelledby="we-promise">
               <h2 id="we-promise">What we promise</h2>
               <ul className="checks">
                 {PROMISE.map((t) => (
@@ -37,7 +37,7 @@ export function PromisePage() {
           </Reveal>
           <div>
             <Reveal delay={0.08}>
-              <section className="panel" aria-labelledby="we-dont-promise">
+              <section className="promise-card" aria-labelledby="we-dont-promise">
                 <h2 id="we-dont-promise">What we don’t promise</h2>
                 <ul className="dashes">
                   {NOT_PROMISED.map((t) => (

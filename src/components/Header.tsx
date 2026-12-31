@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { routes, type RouteKey } from "../lib/routes";
 import { flatRing } from "../lib/ring";
@@ -20,12 +20,24 @@ export function Mark() {
  * rests under the current page and glides to whichever link the pointer or
  * keyboard focus is on, and the link under the pointer swells slightly.
  */
-export function Header({ current }: { current: RouteKey }) {
+export function Header({ current, tone = "auto" }: { current: RouteKey; tone?: "auto" | "dark" }) {
   const [hover, setHover] = useState<RouteKey | null>(null);
   const target = hover ?? current;
+  const ref = useRef<HTMLElement>(null);
+
+  // Panels run under the header; they read its height from --header-h.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--header-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={tone === "dark" ? "site-header on-dark" : "site-header"} ref={ref}>
       <div className="wrap header-row">
         <a className="brand" href="#home">
           <Mark />

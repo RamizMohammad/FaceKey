@@ -52,7 +52,7 @@ function Panel({
   const reduced = useReducedMotionPref();
   return (
     <motion.section
-      className="panel"
+      className="deck-panel"
       id={id}
       data-panel={id}
       aria-label={label}

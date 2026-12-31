@@ -22,27 +22,29 @@ const PAGES = [
   },
 ];
 
-/** Panel 1: the intro. */
+/** Panel 1: the intro. Text on the left, the app screens lined up on the right. */
 export function IntroPanel() {
   return (
     <section className="intro" aria-labelledby="hero-title">
-      <div className="wrap intro-text">
-        <span className="pill pill-on-cobalt">In development. Not on Google Play yet.</span>
-        <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
-        <p className="lede">
-          FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.
-        </p>
-        <div className="btn-row">
-          <a className="btn btn-light" href="#how">
-            How it works
-          </a>
-          <a className="btn btn-ghost-light" href="#technical">
-            Technical details
-          </a>
+      <div className="wrap intro-grid">
+        <div className="intro-text">
+          <span className="pill pill-on-cobalt">In development. Not on Google Play yet.</span>
+          <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
+          <p className="lede">
+            FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.
+          </p>
+          <div className="btn-row">
+            <a className="btn btn-light" href="#how">
+              How it works
+            </a>
+            <a className="btn btn-ghost-light" href="#technical">
+              Technical details
+            </a>
+          </div>
+          <p className="hero-meta">For Android 14 and later. Made by Loopax Technologies.</p>
         </div>
-        <p className="hero-meta">For Android 14 and later. Made by Loopax Technologies.</p>
+        <IntroRow />
       </div>
-      <IntroRow />
     </section>
   );
 }

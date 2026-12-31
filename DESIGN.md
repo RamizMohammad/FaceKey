@@ -113,6 +113,13 @@ The whole site is a single page in a fixed frame: the browser page never scrolls
 - **Reduced motion:** panels switch instantly and the How it works story is no longer pinned.
 - **Without script:** the panels stack as one ordinary long page.
 
+## Polish pass
+
+- The header floats over the panels with a frosted, see-through background, so each panel runs edge to edge beneath it with no seam. Over the navy intro it turns light-on-dark. Logo and navigation share the content width (1280px) with the panels.
+- Intro is a two-column grid: text on the left, and on the right five app screens of equal size standing in a receding row, fully in view, each with a soft floor shadow and a faint reflection. One cobalt glow sits behind the phones; the muddy corner gradient is gone.
+- Scrollbars inside panels are thin and quiet (hidden on the intro), and the section pager is a clean pill clear of them.
+- Secondary text on navy is lighter for contrast, headings are tighter, and sections have a steadier spacing rhythm.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

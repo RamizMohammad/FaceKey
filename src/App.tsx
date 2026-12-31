@@ -82,7 +82,7 @@ export function App({ route }: { route: Route }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header current={PANELS[index].page} />
+        <Header current={PANELS[index].page} tone={PANELS[index].id === "home" ? "dark" : "auto"} />
         <main id="main" className="shell-main">
           <Deck index={index} onChange={goTo} panels={panels} />
         </main>

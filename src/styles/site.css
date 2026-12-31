@@ -375,8 +375,8 @@ ol.plain, ul.plain { padding-left: 1.25em; }
 
 .promise-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
 @media (min-width: 900px) { .promise-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-.panel { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow-sm); }
-.panel h2 { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); }
+.promise-card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow-sm); }
+.promise-card h2 { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); }
 .checks, .dashes { list-style: none; padding: 0; margin: 0; }
 .checks li, .dashes li { position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--line); margin: 0; }
 .checks li:first-child, .dashes li:first-child { border-top: 0; }
@@ -505,7 +505,7 @@ ol.plain, ul.plain { padding-left: 1.25em; }
 .btn-ghost-light:active { background: rgba(5, 12, 40, 0.18); box-shadow: inset 0 2px 6px rgba(5, 12, 40, 0.35); }
 
 /* Raised surfaces: cards, steps, panels, tables, notes */
-.card, .step, .panel, .table-wrap, .note {
+.card, .step, .promise-card, .table-wrap, .note {
   box-shadow: var(--hl), var(--edge), var(--lift-1);
   border-color: transparent;
 }
@@ -940,7 +940,7 @@ html.js #root { height: 100%; }
 .js .shell-main { position: relative; flex: 1; min-height: 0; }
 
 .js .deck { position: absolute; inset: 0; overflow: clip; }
-.js .panel { position: absolute; inset: 0; overflow: clip; will-change: transform, opacity; }
+.js .deck-panel { position: absolute; inset: 0; overflow: clip; will-change: transform, opacity; }
 .js .panel-scroll {
   height: 100%; overflow-y: auto; overflow-x: hidden;
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
@@ -1007,7 +1007,146 @@ html.js #root { height: 100%; }
 }
 
 /* Without script: one ordinary long page */
-html:not(.js) .panel {
+html:not(.js) .deck-panel {
   position: relative; opacity: 1 !important; transform: none !important; filter: none !important;
   pointer-events: auto !important;
+}
+
+/* =====================================================================
+   Polish pass: one header floating over the panels (no seam, no second
+   frame), a balanced intro grid, an even phone lineup, thin scrollbars,
+   cleaner gradients and a wider shared content width.
+   ===================================================================== */
+
+.wrap { max-width: 1280px; }
+
+/* Header floats over the panel, so every panel runs edge to edge beneath it */
+.js .shell .site-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+.header-row { min-height: 72px; }
+.site-header.on-dark { background: rgba(6, 11, 31, 0.32) !important; border-bottom-color: rgba(255, 255, 255, 0.07) !important; }
+.site-header.on-dark .brand, .site-header.on-dark .brand:hover { color: #ffffff; }
+.site-header.on-dark .brand svg .on { stroke: #8faaff; }
+.site-header.on-dark .brand svg .off { stroke: rgba(255, 255, 255, 0.28); }
+.site-header.on-dark .dock ul {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.site-header.on-dark .dock a { color: rgba(255, 255, 255, 0.78); }
+.site-header.on-dark .dock a:hover, .site-header.on-dark .dock a.is-target, .site-header.on-dark .dock a[aria-current="page"] { color: #ffffff; }
+.site-header.on-dark .dock-pill {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -4px rgba(0, 0, 0, 0.55);
+}
+.site-header.on-dark .dock a:focus-visible { outline-color: #ffffff; }
+
+/* Room for the floating header at the top of each panel */
+.js .intro { padding-top: var(--header-h, 72px); }
+.js .story-sticky { padding-top: var(--header-h, 72px); }
+.js .carousel { padding-top: calc(var(--header-h, 72px) + clamp(16px, 3vw, 40px)); }
+.js .page-head { padding-top: calc(var(--header-h, 72px) + clamp(32px, 5vw, 64px)); }
+.js .toc { top: calc(var(--header-h, 72px) + 24px); }
+
+/* Thin, quiet scrollbars inside panels; no reserved gutter */
+.js .panel-scroll {
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+.js .panel-scroll::-webkit-scrollbar { width: 8px; }
+.js .panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.js .panel-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 8px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+.js [data-panel="home"] .panel-scroll { scrollbar-width: none; }
+.js [data-panel="home"] .panel-scroll::-webkit-scrollbar { display: none; }
+
+/* Intro: one clean field of navy with a single cobalt glow behind the phones */
+.intro {
+  display: flex; align-items: center;
+  background:
+    radial-gradient(48% 60% at 76% 56%, rgba(27, 69, 214, 0.55), transparent 72%),
+    radial-gradient(50% 35% at 50% -5%, rgba(143, 170, 255, 0.10), transparent 70%),
+    linear-gradient(180deg, #060b1f 0%, #08112e 100%);
+  min-height: 100%;
+}
+.intro-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  gap: clamp(24px, 4vw, 48px); width: 100%;
+  padding-top: clamp(24px, 4vh, 48px); padding-bottom: clamp(32px, 6vh, 64px);
+}
+.intro-text { padding-top: 0; }
+.intro h1 { max-width: 12ch; margin: 24px 0 20px; }
+.intro .lede { max-width: 40ch; color: rgba(255, 255, 255, 0.88); }
+.intro .hero-meta { color: rgba(255, 255, 255, 0.8); }
+.intro .btn-row { margin-top: 32px; }
+
+.intro-row-wrap {
+  flex: none; min-height: 0; margin: 0;
+  height: clamp(280px, 50vh, 500px);
+  perspective: 1500px; perspective-origin: 15% 50%;
+  overflow: visible;
+  -webkit-mask-image: none; mask-image: none;
+}
+.intro-row {
+  position: absolute; left: 0; top: 50%; bottom: auto;
+  translate: 0 -50%;
+  transform-origin: 0% 50%;
+  align-items: flex-end;
+  gap: clamp(14px, 1.4vw, 22px);
+}
+.intro-phone { position: relative; width: clamp(96px, 8.2vw, 156px); }
+.intro-phone .device { -webkit-box-reflect: below 10px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16)); }
+.intro-floor {
+  position: absolute; left: 6%; right: 6%; bottom: -16px; height: 20px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+  filter: blur(4px); pointer-events: none;
+}
+@media (min-width: 1000px) {
+  .intro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .intro-row-wrap { height: min(62vh, 560px); }
+}
+@media (max-width: 999px) {
+  .intro-row-wrap { height: 280px; margin-left: calc(var(--pad) * -0); }
+  .intro-phone { width: clamp(84px, 22vw, 120px); }
+}
+
+/* Pager: a clean pill, clear of the panel's scrollbar */
+.js .pager { right: clamp(12px, 1.8vw, 28px); }
+.pager ol { padding: 10px 7px; gap: 6px; }
+
+/* Rhythm and hierarchy */
+.section { padding: clamp(72px, 9vw, 128px) 0; }
+.section-head h2 { letter-spacing: -0.025em; }
+.page-head h1 { letter-spacing: -0.03em; }
+.doc-body h2, .policy h2 { letter-spacing: -0.02em; }
+.eyebrow { letter-spacing: 0.1em; }
+
+/* Softer story and carousel fields */
+.story { background: linear-gradient(180deg, #f6f8ff 0%, #e6ecff 100%); }
+@media (prefers-color-scheme: dark) {
+  .story { background: linear-gradient(180deg, #04070f 0%, #0a1230 100%); }
+}
+.carousel {
+  background:
+    radial-gradient(60% 45% at 50% 82%, rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, #c2d0ff 0%, #e2e9ff 55%, #f2f5fe 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .carousel {
+    background:
+      radial-gradient(60% 45% at 50% 82%, rgba(27, 69, 214, 0.32), transparent 70%),
+      linear-gradient(180deg, #091544 0%, #060b1f 100%);
+  }
+}
+.intro { flex-direction: column; justify-content: center; align-items: stretch; }
+@media (min-width: 900px) {
+  .js .story-visual { height: min(calc((var(--deck-h, 100dvh) - var(--header-h, 72px)) * 0.8), 720px); }
 }
