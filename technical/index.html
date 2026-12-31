@@ -6,6 +6,8 @@
   <title>Technical details · FaceKey</title>
   <meta name="description" content="How FaceKey works: requirements, passkeys, the face scan, what is stored on the phone, network connections, open components and known limits.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +18,78 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../">FaceKey</a>
+      <a class="brand" href="../"><svg viewBox="0 0 340 340" stroke-width="16" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="on" x1="170.00" y1="58.00" x2="170.00" y2="10.00"/>
+<line class="on" x1="179.76" y1="58.43" x2="183.94" y2="10.61"/>
+<line class="on" x1="189.45" y1="59.70" x2="197.78" y2="12.43"/>
+<line class="on" x1="198.99" y1="61.82" x2="211.41" y2="15.45"/>
+<line class="on" x1="208.31" y1="64.75" x2="224.72" y2="19.65"/>
+<line class="on" x1="217.33" y1="68.49" x2="237.62" y2="24.99"/>
+<line class="on" x1="226.00" y1="73.01" x2="250.00" y2="31.44"/>
+<line class="on" x1="234.24" y1="78.25" x2="261.77" y2="38.94"/>
+<line class="on" x1="241.99" y1="84.20" x2="272.85" y2="47.43"/>
+<line class="on" x1="249.20" y1="90.80" x2="283.14" y2="56.86"/>
+<line class="on" x1="255.80" y1="98.01" x2="292.57" y2="67.15"/>
+<line class="on" x1="261.75" y1="105.76" x2="301.06" y2="78.23"/>
+<line class="on" x1="266.99" y1="114.00" x2="308.56" y2="90.00"/>
+<line class="on" x1="271.51" y1="122.67" x2="315.01" y2="102.38"/>
+<line class="on" x1="275.25" y1="131.69" x2="320.35" y2="115.28"/>
+<line class="on" x1="278.18" y1="141.01" x2="324.55" y2="128.59"/>
+<line class="on" x1="280.30" y1="150.55" x2="327.57" y2="142.22"/>
+<line class="on" x1="281.57" y1="160.24" x2="329.39" y2="156.06"/>
+<line class="on" x1="282.00" y1="170.00" x2="330.00" y2="170.00"/>
+<line class="on" x1="281.57" y1="179.76" x2="329.39" y2="183.94"/>
+<line class="on" x1="280.30" y1="189.45" x2="327.57" y2="197.78"/>
+<line class="on" x1="278.18" y1="198.99" x2="324.55" y2="211.41"/>
+<line class="on" x1="275.25" y1="208.31" x2="320.35" y2="224.72"/>
+<line class="on" x1="271.51" y1="217.33" x2="315.01" y2="237.62"/>
+<line class="on" x1="266.99" y1="226.00" x2="308.56" y2="250.00"/>
+<line class="on" x1="261.75" y1="234.24" x2="301.06" y2="261.77"/>
+<line class="on" x1="255.80" y1="241.99" x2="292.57" y2="272.85"/>
+<line class="on" x1="249.20" y1="249.20" x2="283.14" y2="283.14"/>
+<line class="on" x1="241.99" y1="255.80" x2="272.85" y2="292.57"/>
+<line class="on" x1="234.24" y1="261.75" x2="261.77" y2="301.06"/>
+<line class="on" x1="226.00" y1="266.99" x2="250.00" y2="308.56"/>
+<line class="on" x1="217.33" y1="271.51" x2="237.62" y2="315.01"/>
+<line class="on" x1="208.31" y1="275.25" x2="224.72" y2="320.35"/>
+<line class="on" x1="198.99" y1="278.18" x2="211.41" y2="324.55"/>
+<line class="on" x1="189.45" y1="280.30" x2="197.78" y2="327.57"/>
+<line class="on" x1="179.76" y1="281.57" x2="183.94" y2="329.39"/>
+<line class="on" x1="170.00" y1="282.00" x2="170.00" y2="330.00"/>
+<line class="on" x1="160.24" y1="281.57" x2="156.06" y2="329.39"/>
+<line class="on" x1="150.55" y1="280.30" x2="142.22" y2="327.57"/>
+<line class="on" x1="141.01" y1="278.18" x2="128.59" y2="324.55"/>
+<line class="on" x1="131.69" y1="275.25" x2="115.28" y2="320.35"/>
+<line class="on" x1="122.67" y1="271.51" x2="102.38" y2="315.01"/>
+<line class="on" x1="114.00" y1="266.99" x2="90.00" y2="308.56"/>
+<line class="on" x1="105.76" y1="261.75" x2="78.23" y2="301.06"/>
+<line class="on" x1="98.01" y1="255.80" x2="67.15" y2="292.57"/>
+<line class="on" x1="90.80" y1="249.20" x2="56.86" y2="283.14"/>
+<line class="on" x1="84.20" y1="241.99" x2="47.43" y2="272.85"/>
+<line class="on" x1="78.25" y1="234.24" x2="38.94" y2="261.77"/>
+<line class="off" x1="73.01" y1="226.00" x2="31.44" y2="250.00"/>
+<line class="off" x1="68.49" y1="217.33" x2="24.99" y2="237.62"/>
+<line class="off" x1="64.75" y1="208.31" x2="19.65" y2="224.72"/>
+<line class="off" x1="61.82" y1="198.99" x2="15.45" y2="211.41"/>
+<line class="off" x1="59.70" y1="189.45" x2="12.43" y2="197.78"/>
+<line class="off" x1="58.43" y1="179.76" x2="10.61" y2="183.94"/>
+<line class="off" x1="58.00" y1="170.00" x2="10.00" y2="170.00"/>
+<line class="off" x1="58.43" y1="160.24" x2="10.61" y2="156.06"/>
+<line class="off" x1="59.70" y1="150.55" x2="12.43" y2="142.22"/>
+<line class="off" x1="61.82" y1="141.01" x2="15.45" y2="128.59"/>
+<line class="off" x1="64.75" y1="131.69" x2="19.65" y2="115.28"/>
+<line class="off" x1="68.49" y1="122.67" x2="24.99" y2="102.38"/>
+<line class="off" x1="73.01" y1="114.00" x2="31.44" y2="90.00"/>
+<line class="off" x1="78.25" y1="105.76" x2="38.94" y2="78.23"/>
+<line class="off" x1="84.20" y1="98.01" x2="47.43" y2="67.15"/>
+<line class="off" x1="90.80" y1="90.80" x2="56.86" y2="56.86"/>
+<line class="off" x1="98.01" y1="84.20" x2="67.15" y2="47.43"/>
+<line class="off" x1="105.76" y1="78.25" x2="78.23" y2="38.94"/>
+<line class="off" x1="114.00" y1="73.01" x2="90.00" y2="31.44"/>
+<line class="off" x1="122.67" y1="68.49" x2="102.38" y2="24.99"/>
+<line class="off" x1="131.69" y1="64.75" x2="115.28" y2="19.65"/>
+<line class="off" x1="141.01" y1="61.82" x2="128.59" y2="15.45"/>
+<line class="off" x1="150.55" y1="59.70" x2="142.22" y2="12.43"/>
+<line class="off" x1="160.24" y1="58.43" x2="156.06" y2="10.61"/></svg><span>FaceKey</span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="../">Home</a></li>
@@ -29,154 +102,178 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <div class="page-head">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Reference</p>
         <h1>Technical details</h1>
         <p class="lede">FaceKey 0.1.0 (com.loopax.facekey). In development. Not on Google Play yet.</p>
       </div>
+    </div>
 
+    <div class="wrap doc">
       <nav class="toc" aria-labelledby="toc-title">
         <h2 id="toc-title">Contents</h2>
         <ol>
-          <li><a href="#requirements">Requirements</a></li>
-          <li><a href="#passkeys">Passkeys</a></li>
-          <li><a href="#face-accepted">When your face is accepted</a></li>
-          <li><a href="#face-scan">Face scan</a></li>
-          <li><a href="#stored">What is stored on the phone</a></li>
-          <li><a href="#who-can-ask">Which apps and sites can ask for a passkey</a></li>
-          <li><a href="#network">Network connections</a></li>
-          <li><a href="#components">Open components</a></li>
-          <li><a href="#limits">Known limits</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#passkeys">Passkeys</a></li>
+            <li><a href="#face-accepted">When your face is accepted</a></li>
+            <li><a href="#face-scan">Face scan</a></li>
+            <li><a href="#stored">What is stored on the phone</a></li>
+            <li><a href="#who-can-ask">Which apps and sites can ask for a passkey</a></li>
+            <li><a href="#network">Network connections</a></li>
+            <li><a href="#components">Open components</a></li>
+            <li><a href="#limits">Known limits</a></li>
         </ol>
       </nav>
 
-      <section aria-labelledby="requirements">
-        <h2 id="requirements">Requirements</h2>
-        <p>Android 14 (API 34) or later, a front camera, and a screen lock.</p>
-      </section>
+      <div class="doc-body">
+        <section aria-labelledby="requirements">
+          <h2 id="requirements">Requirements</h2>
+          <p>Android 14 (API 34) or later, a front camera, and a screen lock.</p>
+        </section>
 
-      <section aria-labelledby="passkeys">
-        <h2 id="passkeys">Passkeys</h2>
-      <div class="table-wrap" role="region" aria-label="Passkeys" tabindex="0">
-        <table>
-          <caption class="sr-only">Passkeys</caption>
-          <thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Standard</th><td>WebAuthn passkeys through Android Credential Manager</td></tr>
-            <tr><th scope="row">Algorithm</th><td>ES256</td></tr>
-            <tr><th scope="row">Private keys</th><td>Created in Android Keystore, in StrongBox where the phone has it. They cannot be exported</td></tr>
-            <tr><th scope="row">Attestation</th><td>None</td></tr>
-            <tr><th scope="row">Sync and backup</th><td>None. Passkeys stay on the phone that created them</td></tr>
-          </tbody>
-        </table>
+        <section aria-labelledby="passkeys">
+          <h2 id="passkeys">Passkeys</h2>
+          <div class="table-wrap" role="region" aria-label="Passkeys" tabindex="0">
+            <table>
+              <caption class="sr-only">Passkeys</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Standard</th><td>WebAuthn passkeys through Android Credential Manager</td></tr>
+              <tr><th scope="row">Algorithm</th><td>ES256</td></tr>
+              <tr><th scope="row">Private keys</th><td>Created in Android Keystore, in StrongBox where the phone has it. They cannot be exported</td></tr>
+              <tr><th scope="row">Attestation</th><td>None</td></tr>
+              <tr><th scope="row">Sync and backup</th><td>None. Passkeys stay on the phone that created them</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="face-accepted">
+          <h2 id="face-accepted">When your face is accepted</h2>
+          <div class="table-wrap" role="region" aria-label="When your face is accepted" tabindex="0">
+            <table>
+              <caption class="sr-only">When your face is accepted</caption>
+              <thead><tr><th scope="col">Rule</th><th scope="col">Detail</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Unlock window</th><td>Starts after a fingerprint or PIN. 45 minutes by default; can be 15, 30, 45, 60 or 120</td></tr>
+              <tr><th scope="row">Face success</th><td>Does not extend the window</td></tr>
+              <tr><th scope="row">Failed tries</th><td>Three in a row end the window</td></tr>
+              <tr><th scope="row">Restart</th><td>Ends the window</td></tr>
+              <tr><th scope="row">No screen lock</th><td>Face unlock is off</td></tr>
+              <tr><th scope="row">Lock now</th><td>Ends the window at any time</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>FaceKey itself enforces these rules. The passkey’s Keystore key is not tied to Android’s own fingerprint check, because that would stop a face scan from unlocking it.</p>
+          <div class="shots">
+            <figure class="shot"><div class="device"><img src="../assets/screens/miss.webp" width="600" height="1309" alt="A missed match on github.com: the ring turns red and the screen says how many tries are left." loading="lazy" decoding="async"></div><figcaption><strong>A missed match</strong>The ring turns red and shows how many tries are left.</figcaption></figure>
+            <figure class="shot"><div class="device"><img src="../assets/screens/paused.webp" width="600" height="1309" alt="After the third miss: Face unlock is paused. Use your fingerprint or PIN to turn it back on." loading="lazy" decoding="async"></div><figcaption><strong>Face unlock is paused</strong>After three misses, only a fingerprint or PIN turns it back on.</figcaption></figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="face-scan">
+          <h2 id="face-scan">Face scan</h2>
+          <ol class="plain">
+            <li>Look straight at the camera.</li>
+            <li>Move your head in a circle. FaceKey compares your face from several angles with the saved scan.</li>
+            <li>Look straight again. A separate check estimates whether it is seeing a real face or a photo or screen.</li>
+          </ol>
+          <p>The scan pauses if it is too dark, or if the phone is too near, too far or at the wrong angle. All of this runs on the phone.</p>
+          <div class="shots shots-4">
+            <figure class="shot"><div class="device"><img src="../assets/screens/scan-look.webp" width="600" height="1309" alt="Face scan, first step: Look straight at the camera, with the face inside a ring of ticks." loading="lazy" decoding="async"></div><figcaption><strong>Look straight</strong></figcaption></figure>
+            <figure class="shot"><div class="device"><img src="../assets/screens/scan-circle.webp" width="600" height="1309" alt="Face scan, second step: Move your head in a slow circle. The ring lights up as the head turns, 62 percent done." loading="lazy" decoding="async"></div><figcaption><strong>Move in a circle</strong></figcaption></figure>
+            <figure class="shot"><div class="device"><img src="../assets/screens/scan-saved.webp" width="600" height="1309" alt="Face scan saved: a green ring with a tick. After each fingerprint or PIN, your face unlocks passkeys for 45 minutes." loading="lazy" decoding="async"></div><figcaption><strong>Scan saved</strong></figcaption></figure>
+            <figure class="shot"><div class="device"><img src="../assets/screens/light-dark.webp" width="600" height="1309" alt="The scan paused because it is too dark. The screen says Turn on a light." loading="lazy" decoding="async"></div><figcaption><strong>Too dark</strong></figcaption></figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="stored">
+          <h2 id="stored">What is stored on the phone</h2>
+          <div class="table-wrap" role="region" aria-label="What is stored on the phone" tabindex="0">
+            <table>
+              <caption class="sr-only">What is stored on the phone</caption>
+              <thead><tr><th scope="col">Data</th><th scope="col">How it is stored</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Face template: numbers that describe your face, not photos</th><td>Encrypted with AES-256-GCM, using a key held in Android Keystore</td></tr>
+              <tr><th scope="row">Passkey private keys</th><td>Android Keystore</td></tr>
+              <tr><th scope="row">Passkey list: site, username, display name, date created, date last used</th><td>The app’s private storage</td></tr>
+              <tr><th scope="row">Your settings</th><td>The app’s private storage</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>App data is excluded from Android backup and from transfer to a new phone.</p>
+          <div class="shots">
+            <figure class="shot"><div class="device"><img src="../assets/screens/passkeys.webp" width="600" height="1309" alt="Passkeys list with a search box and sites such as github.com, google.com and webauthn.io." loading="lazy" decoding="async"></div><figcaption><strong>Passkey list</strong></figcaption></figure>
+            <figure class="shot"><div class="device"><img src="../assets/screens/passkey-detail.webp" width="600" height="1309" alt="A passkey’s page for github.com: when it was created, when it was last used, stored only on this phone, and a Delete passkey button." loading="lazy" decoding="async"></div><figcaption><strong>One passkey</strong>Created, last used, and stored only on this phone.</figcaption></figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="who-can-ask">
+          <h2 id="who-can-ask">Which apps and sites can ask for a passkey</h2>
+          <ul class="plain">
+            <li>Browsers must be on Google’s published list of trusted browsers.</li>
+            <li>Other apps must be named in the website’s own assetlinks.json file.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="network">
+          <h2 id="network">Network connections</h2>
+          <div class="table-wrap" role="region" aria-label="Network connections" tabindex="0">
+            <table>
+              <caption class="sr-only">Network connections</caption>
+              <thead><tr><th scope="col">Connects to</th><th scope="col">Why</th><th scope="col">What is sent</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Google</th><td>To download the list of trusted browsers</td><td>A normal web request</td></tr>
+              <tr><th scope="row">The website a passkey belongs to</th><td>To check that an app is linked to that site</td><td>A normal web request for its public assetlinks.json file</td></tr>
+              <tr><th scope="row">Google, through the MediaPipe library</th><td>Google’s library reports how it is performing</td><td>Technical usage and performance data. Never camera images or your face</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A normal web request shows your IP address to the server that receives it.</p>
+        </section>
+
+        <section aria-labelledby="components">
+          <h2 id="components">Open components</h2>
+          <div class="table-wrap" role="region" aria-label="Open components" tabindex="0">
+            <table>
+              <caption class="sr-only">Open components</caption>
+              <thead><tr><th scope="col">Component</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">MediaPipe Face Landmarker</th><td>Finding the face and its angle</td><td>Apache 2.0</td></tr>
+              <tr><th scope="row">MobileFaceNet</th><td>Comparing faces</td><td>MIT</td></tr>
+              <tr><th scope="row">MiniFASNet (Silent-Face-Anti-Spoofing)</th><td>Telling a real face from a photo or screen</td><td>Apache 2.0</td></tr>
+              <tr><th scope="row">Inter and Inter Tight</th><td>Fonts</td><td>SIL Open Font License</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">Known limits</h2>
+          <ul class="plain">
+            <li>Face unlock is less secure than a fingerprint. It is not the same as Face ID, which uses a depth sensor; FaceKey uses the ordinary front camera.</li>
+            <li>The photo and screen check can make mistakes. It is not designed to stop masks.</li>
+            <li>A close relative or someone who looks very like you may be able to pass.</li>
+            <li>If you lose the phone or uninstall FaceKey, its passkeys are gone. Keep a second way to sign in to every site.</li>
+            <li>You cannot use a FaceKey passkey to sign in on another device with a QR code.</li>
+            <li>FaceKey has not been independently audited or certified.</li>
+          </ul>
+        </section>
       </div>
-      </section>
-
-      <section aria-labelledby="face-accepted">
-        <h2 id="face-accepted">When your face is accepted</h2>
-      <div class="table-wrap" role="region" aria-label="When your face is accepted" tabindex="0">
-        <table>
-          <caption class="sr-only">When your face is accepted</caption>
-          <thead><tr><th scope="col">Rule</th><th scope="col">Detail</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Unlock window</th><td>Starts after a fingerprint or PIN. 45 minutes by default; can be 15, 30, 45, 60 or 120</td></tr>
-            <tr><th scope="row">Face success</th><td>Does not extend the window</td></tr>
-            <tr><th scope="row">Failed tries</th><td>Three in a row end the window</td></tr>
-            <tr><th scope="row">Restart</th><td>Ends the window</td></tr>
-            <tr><th scope="row">No screen lock</th><td>Face unlock is off</td></tr>
-            <tr><th scope="row">Lock now</th><td>Ends the window at any time</td></tr>
-          </tbody>
-        </table>
-      </div>
-        <p>FaceKey itself enforces these rules. The passkey’s Keystore key is not tied to Android’s own fingerprint check, because that would stop a face scan from unlocking it.</p>
-      </section>
-
-      <section aria-labelledby="face-scan">
-        <h2 id="face-scan">Face scan</h2>
-        <ol>
-          <li>Look straight at the camera.</li>
-          <li>Move your head in a circle. FaceKey compares your face from several angles with the saved scan.</li>
-          <li>Look straight again. A separate check estimates whether it is seeing a real face or a photo or screen.</li>
-        </ol>
-        <p>The scan pauses if it is too dark, or if the phone is too near, too far or at the wrong angle. All of this runs on the phone.</p>
-      </section>
-
-      <section aria-labelledby="stored">
-        <h2 id="stored">What is stored on the phone</h2>
-      <div class="table-wrap" role="region" aria-label="What is stored on the phone" tabindex="0">
-        <table>
-          <caption class="sr-only">What is stored on the phone</caption>
-          <thead><tr><th scope="col">Data</th><th scope="col">How it is stored</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Face template: numbers that describe your face, not photos</th><td>Encrypted with AES-256-GCM, using a key held in Android Keystore</td></tr>
-            <tr><th scope="row">Passkey private keys</th><td>Android Keystore</td></tr>
-            <tr><th scope="row">Passkey list: site, username, display name, date created, date last used</th><td>The app’s private storage</td></tr>
-            <tr><th scope="row">Your settings</th><td>The app’s private storage</td></tr>
-          </tbody>
-        </table>
-      </div>
-        <p>App data is excluded from Android backup and from transfer to a new phone.</p>
-      </section>
-
-      <section aria-labelledby="who-can-ask">
-        <h2 id="who-can-ask">Which apps and sites can ask for a passkey</h2>
-        <ul>
-          <li>Browsers must be on Google’s published list of trusted browsers.</li>
-          <li>Other apps must be named in the website’s own assetlinks.json file.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="network">
-        <h2 id="network">Network connections</h2>
-      <div class="table-wrap" role="region" aria-label="Network connections" tabindex="0">
-        <table>
-          <caption class="sr-only">Network connections</caption>
-          <thead><tr><th scope="col">Connects to</th><th scope="col">Why</th><th scope="col">What is sent</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Google</th><td>To download the list of trusted browsers</td><td>A normal web request</td></tr>
-            <tr><th scope="row">The website a passkey belongs to</th><td>To check that an app is linked to that site</td><td>A normal web request for its public assetlinks.json file</td></tr>
-            <tr><th scope="row">Google, through the MediaPipe library</th><td>Google’s library reports how it is performing</td><td>Technical usage and performance data. Never camera images or your face</td></tr>
-          </tbody>
-        </table>
-      </div>
-        <p>A normal web request shows your IP address to the server that receives it.</p>
-      </section>
-
-      <section aria-labelledby="components">
-        <h2 id="components">Open components</h2>
-      <div class="table-wrap" role="region" aria-label="Open components" tabindex="0">
-        <table>
-          <caption class="sr-only">Open components</caption>
-          <thead><tr><th scope="col">Component</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">MediaPipe Face Landmarker</th><td>Finding the face and its angle</td><td>Apache 2.0</td></tr>
-            <tr><th scope="row">MobileFaceNet</th><td>Comparing faces</td><td>MIT</td></tr>
-            <tr><th scope="row">MiniFASNet (Silent-Face-Anti-Spoofing)</th><td>Telling a real face from a photo or screen</td><td>Apache 2.0</td></tr>
-            <tr><th scope="row">Inter and Inter Tight</th><td>Fonts</td><td>SIL Open Font License</td></tr>
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section aria-labelledby="limits">
-        <h2 id="limits">Known limits</h2>
-        <ul>
-          <li>Face unlock is less secure than a fingerprint. It is not the same as Face ID, which uses a depth sensor; FaceKey uses the ordinary front camera.</li>
-          <li>The photo and screen check can make mistakes. It is not designed to stop masks.</li>
-          <li>A close relative or someone who looks very like you may be able to pass.</li>
-          <li>If you lose the phone or uninstall FaceKey, its passkeys are gone. Keep a second way to sign in to every site.</li>
-          <li>You cannot use a FaceKey passkey to sign in on another device with a QR code.</li>
-          <li>FaceKey has not been independently audited or certified.</li>
-        </ul>
-      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap footer-row">
       <p>Loopax Technologies</p>
-      <p>Contact: <span class="placeholder">[CONTACT EMAIL]</span></p>
-      <p><a href="../privacy/">Privacy policy</a></p>
+      <div class="footer-links">
+        <p>Contact: <span class="placeholder">[CONTACT EMAIL]</span></p>
+        <p><a href="../privacy/">Privacy policy</a></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <svg class="wordmark" viewBox="0 0 1000 238" aria-hidden="true" focusable="false"><text x="-11.9" y="184" font-size="253">FaceKey</text></svg>
     </div>
   </footer>
 </body>

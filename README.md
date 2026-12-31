@@ -1,6 +1,6 @@
 # FaceKey website
 
-A small static information site for FaceKey: plain HTML and CSS, one small script for the moving ring on Home, fonts served from the site itself. No cookies, analytics, embeds or requests to other servers.
+A small static information site for FaceKey: plain HTML and CSS, one small script for the moving ring on Home, fonts and app screens served from the site itself. No cookies, analytics, embeds or requests to other servers. Design notes: `DESIGN.md`.
 
 ## Pages
 
@@ -21,6 +21,7 @@ Links between pages are relative, so the site works from any folder on any stati
 ## Files
 
 - `assets/css/site.css`: all styles, including dark mode.
-- `assets/js/ring.js`: turns the 72-tick ring slowly in 3D. Without JavaScript, or when the device asks for reduced motion, the flat ring stays. A Pause motion button stops it.
+- `assets/js/ring.js`: turns the 72-tick ring slowly in 3D around the phone in the hero. Without JavaScript, or when the device asks for reduced motion, the flat ring stays. A Pause motion button stops it.
+- `assets/screens/`: app screens cropped from the walkthrough.
 - `assets/fonts/`: Inter and Inter Tight, subset to Latin, with their SIL Open Font License files.
 - `assets/favicon.svg`: the tick ring.
