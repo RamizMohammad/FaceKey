@@ -102,6 +102,17 @@ The orbiting ring from the Bluejack pass is replaced by the filling ring in the 
 
 Reduced motion: the row stops bobbing, the story is no longer pinned and every step is shown in full, and Motion drops the springs and slides.
 
+## One page, panels that move (current structure)
+
+The whole site is a single page in a fixed frame: the browser page never scrolls. Below the header sit six full-screen panels, in order: Home, How it works, Inside the app, Technical details, Our promise, Privacy policy.
+
+- **Moving between panels:** the mouse wheel or trackpad, a swipe, Page Up/Down or the arrow keys move to the next or previous panel, with a short spring slide and a soft blur on the panel leaving. The top navigation, the section pager on the right (bottom on phones) and every link on the site (#home, #how, #inside, #technical, #promise, #privacy) jump straight to a panel.
+- **Long panels scroll inside:** How it works, Technical details, Our promise and Privacy policy scroll within their own area. Only when that area reaches its top or bottom does the next wheel turn, swipe or key press change panel. The pinned How it works story, the reveal effects and the contents marker all follow the panel's own scroll.
+- **Addresses:** /, /technical/, /promise/ and /privacy/ are each prerendered with the full text of every panel and open the page at their own panel, so /privacy/ stays a permanent address with the whole policy in its HTML for Google Play.
+- **Focus:** moving to a panel puts keyboard focus in it, and hidden panels are taken out of the tab order and away from screen readers.
+- **Reduced motion:** panels switch instantly and the How it works story is no longer pinned.
+- **Without script:** the panels stack as one ordinary long page.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

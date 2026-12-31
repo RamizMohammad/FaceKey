@@ -27,7 +27,7 @@ export function Header({ current }: { current: RouteKey }) {
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <a className="brand" href="/">
+        <a className="brand" href="#home">
           <Mark />
           <span>FaceKey</span>
         </a>
@@ -36,7 +36,7 @@ export function Header({ current }: { current: RouteKey }) {
             {routes.map((r) => (
               <li key={r.key}>
                 <motion.a
-                  href={r.path}
+                  href={`#${r.key}`}
                   aria-current={r.key === current ? "page" : undefined}
                   className={r.key === target ? "is-target" : undefined}
                   onPointerEnter={() => setHover(r.key)}

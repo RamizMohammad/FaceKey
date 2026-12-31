@@ -1,11 +1,12 @@
-import { useRef, type CSSProperties } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { type CSSProperties } from "react";
+import { motion } from "motion/react";
+import { usePanel } from "../lib/panelContext";
 
 /*
  * Intro: the app screens stand in a long row on dark navy, receding into the
- * distance to the right. As the page scrolls, the row swings round toward the
- * viewer and slides away. Decorative only: the same screens appear with
- * descriptions further down the page.
+ * distance to the right. Each time the intro panel comes into view the row
+ * swings in from a steeper angle and settles. Decorative only: the same
+ * screens appear with descriptions in the other panels.
  */
 const ROW = [
   "home", "scan-circle", "signin-circle", "signin-done", "passkeys",
@@ -13,15 +14,17 @@ const ROW = [
 ];
 
 export function IntroRow() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotateY = useTransform(scrollYProgress, [0.35, 1], [-34, -12]);
-  const x = useTransform(scrollYProgress, [0.35, 1], ["0%", "-16%"]);
-  const y = useTransform(scrollYProgress, [0.35, 1], ["0%", "-8%"]);
+  const panel = usePanel();
+  const active = panel ? panel.active : true;
 
   return (
-    <div className="intro-row-wrap" ref={ref} aria-hidden="true">
-      <motion.div className="intro-row" style={{ rotateY, x, y }}>
+    <div className="intro-row-wrap" aria-hidden="true">
+      <motion.div
+        className="intro-row"
+        initial={false}
+        animate={active ? { rotateY: -34, x: "0%", opacity: 1 } : { rotateY: -58, x: "12%", opacity: 0.4 }}
+        transition={{ type: "spring", stiffness: 60, damping: 18, mass: 1.1 }}
+      >
         {ROW.map((name, i) => (
           <div className="intro-phone" key={name} style={{ "--i": i } as CSSProperties}>
             <div className="device">

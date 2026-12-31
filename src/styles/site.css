@@ -924,3 +924,90 @@ ol.plain { list-style: decimal; padding-left: 1.25em; }
   .story-steps li strong, .story-steps li p { color: var(--text); }
   .round-btn:hover { transform: none; }
 }
+
+/* =====================================================================
+   One-page shell: the page never scrolls. Panels sit in a fixed frame
+   below the header; only the current one shows, and a long panel scrolls
+   inside its own area. Without script (no .js class) everything falls
+   back to one ordinary long page.
+   ===================================================================== */
+
+html.js, html.js body { height: 100%; overflow: hidden; overflow: clip; overscroll-behavior: none; }
+html.js #root { height: 100%; }
+
+.js .shell { height: 100dvh; display: flex; flex-direction: column; overflow: clip; }
+.js .shell .site-header { position: relative; flex: none; }
+.js .shell-main { position: relative; flex: 1; min-height: 0; }
+
+.js .deck { position: absolute; inset: 0; overflow: clip; }
+.js .panel { position: absolute; inset: 0; overflow: clip; will-change: transform, opacity; }
+.js .panel-scroll {
+  height: 100%; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  outline: none;
+}
+.panel-scroll:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+
+/* Panels that should fill the frame */
+.js .intro { min-height: 100%; }
+.js [data-panel="inside"] .panel-scroll { display: flex; }
+.js .carousel { margin-top: 0; min-height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+.js .carousel-stage { height: clamp(300px, 52vh, 600px); }
+
+/* Pinned story measured against the frame, not the window */
+.js .story { height: calc(var(--deck-h, 100dvh) * 3.2); }
+.js .story-sticky { height: var(--deck-h, 100dvh); padding-top: 0; }
+@media (min-width: 900px) {
+  .js .story-visual { height: min(calc(var(--deck-h, 100dvh) * 0.78), 760px); }
+}
+
+/* Contents list sticks inside the Technical details panel */
+.js .toc { top: 24px; }
+
+/* Section pager on the right */
+.pager { display: none; }
+.js .pager {
+  display: block; position: absolute; right: clamp(8px, 1.6vw, 22px); top: 50%; transform: translateY(-50%); z-index: 5;
+}
+.pager ol { list-style: none; margin: 0; padding: 8px 6px; display: flex; flex-direction: column; gap: 4px;
+  background: color-mix(in srgb, var(--raised) 78%, transparent); border-radius: 999px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--hl), var(--edge), var(--lift-1); max-width: none; }
+.pager li, .pager li + li { margin: 0; }
+.pager a { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; text-decoration: none; }
+.pager-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong);
+  transition: transform var(--t-med) var(--ease-spring), background-color var(--t-fast) ease, height var(--t-med) var(--ease-spring);
+}
+.pager a:hover .pager-dot { background: var(--muted); transform: scale(1.3); }
+.pager a[aria-current="true"] .pager-dot { background: var(--accent); height: 18px; border-radius: 4px; }
+.pager-label {
+  position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%);
+  white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: var(--text);
+  background: var(--raised); padding: 4px 10px; border-radius: 999px;
+  box-shadow: var(--hl), var(--edge), var(--lift-1);
+  opacity: 0; pointer-events: none; transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-spring);
+}
+.pager a:hover .pager-label, .pager a:focus-visible .pager-label { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 699px) {
+  .js .pager { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); }
+  .js .pager ol { flex-direction: row; padding: 6px 8px; }
+  .js .pager a[aria-current="true"] .pager-dot { height: 7px; width: 18px; }
+  .pager-label { display: none; }
+  .js .story-rail { display: none; }
+}
+
+/* Header in the shell: never sticky, always on top */
+.js .site-header { position: relative; top: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .story { height: auto; }
+  .js .story-sticky { height: auto; }
+}
+
+/* Without script: one ordinary long page */
+html:not(.js) .panel {
+  position: relative; opacity: 1 !important; transform: none !important; filter: none !important;
+  pointer-events: auto !important;
+}

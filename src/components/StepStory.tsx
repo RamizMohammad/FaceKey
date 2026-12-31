@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { flatRing } from "../lib/ring";
+import { usePanel } from "../lib/panelContext";
 
 /*
- * How it works, as a pinned scroll story. The section is tall and its content
- * stays on screen while you scroll: a large phone on the left changes screen,
+ * How it works, as a pinned scroll story inside its panel. The section is tall
+ * and its content stays in the frame while the panel scrolls: a large phone on the left changes screen,
  * the three steps on the right highlight one by one, a rail of markers on the
  * far left shows where you are, the tick ring behind the phone fills up, and
  * soft blurred words drift behind everything. Without script, step one shows
@@ -23,7 +24,12 @@ export function StepStory() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [lit, setLit] = useState(24);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const panel = usePanel();
+  const { scrollYProgress } = useScroll({
+    container: panel?.scroller,
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     const p = Math.min(Math.max(v, 0), 1);

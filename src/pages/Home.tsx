@@ -6,45 +6,51 @@ import { Reveal } from "../components/Reveal";
 
 const PAGES = [
   {
-    href: "/technical/",
+    href: "#technical",
     title: "Technical details",
     text: "Requirements, passkeys, the face scan, what is stored, network connections and known limits.",
   },
   {
-    href: "/promise/",
+    href: "#promise",
     title: "Our promise",
     text: "What we promise about your face and your passkeys, and what we don’t promise.",
   },
   {
-    href: "/privacy/",
+    href: "#privacy",
     title: "Privacy policy",
     text: "What FaceKey does with your data, how long it is kept and how to delete it.",
   },
 ];
 
-export function Home() {
+/** Panel 1: the intro. */
+export function IntroPanel() {
+  return (
+    <section className="intro" aria-labelledby="hero-title">
+      <div className="wrap intro-text">
+        <span className="pill pill-on-cobalt">In development. Not on Google Play yet.</span>
+        <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
+        <p className="lede">
+          FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.
+        </p>
+        <div className="btn-row">
+          <a className="btn btn-light" href="#how">
+            How it works
+          </a>
+          <a className="btn btn-ghost-light" href="#technical">
+            Technical details
+          </a>
+        </div>
+        <p className="hero-meta">For Android 14 and later. Made by Loopax Technologies.</p>
+      </div>
+      <IntroRow />
+    </section>
+  );
+}
+
+/** Panel 2: how it works, the note, and links to the other pages. */
+export function HowPanel() {
   return (
     <>
-      <section className="intro" aria-labelledby="hero-title">
-        <div className="wrap intro-text">
-          <span className="pill pill-on-cobalt">In development. Not on Google Play yet.</span>
-          <KineticHeading id="hero-title" text="Sign in with your face when your fingers can’t" />
-          <p className="lede">
-            FaceKey is a passkey provider for Android that unlocks your passkeys with a face scan, on your phone.
-          </p>
-          <div className="btn-row">
-            <a className="btn btn-light" href="#how-it-works">
-              How it works
-            </a>
-            <a className="btn btn-ghost-light" href="/technical/">
-              Technical details
-            </a>
-          </div>
-          <p className="hero-meta">For Android 14 and later. Made by Loopax Technologies.</p>
-        </div>
-        <IntroRow />
-      </section>
-
       <StepStory />
 
       <div className="wrap note-wrap">
@@ -57,8 +63,6 @@ export function Home() {
           </div>
         </Reveal>
       </div>
-
-      <ScreenCarousel />
 
       <section className="section" aria-labelledby="more-title">
         <div className="wrap">
@@ -85,4 +89,9 @@ export function Home() {
       </section>
     </>
   );
+}
+
+/** Panel 3: the app screens carousel. */
+export function InsidePanel() {
+  return <ScreenCarousel />;
 }
