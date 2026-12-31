@@ -7,12 +7,15 @@ export function Footer() {
         <p className="footer-brand">
           <Logo />
           <span>
-            <strong>FaceKey</strong> by Loopax Technologies
+            <strong>FaceKey</strong> by{" "}
+            <a href="https://loopax.online" target="_blank" rel="noopener">
+              Loopax Technologies
+            </a>
           </span>
         </p>
         <div className="footer-links">
           <p>
-            Contact: <span className="placeholder">[CONTACT EMAIL]</span>
+            Contact: <a href="mailto:dev.mohammadramiz@gmail.com">dev.mohammadramiz@gmail.com</a>
           </p>
           <p>
             <a href="/technical/">Technical details</a>
@@ -22,6 +25,11 @@ export function Footer() {
           </p>
           <p>
             <a href="/privacy/">Privacy policy</a>
+          </p>
+          <p>
+            <a href="https://mohammadramiz.in" target="_blank" rel="noopener">
+              Mohammad Ramiz
+            </a>
           </p>
         </div>
       </div>

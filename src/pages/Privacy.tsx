@@ -82,7 +82,8 @@ export function Privacy() {
 
         <h2>Contact</h2>
         <p>
-          For questions or requests about your data: <span className="placeholder">[CONTACT EMAIL]</span>
+          For questions or requests about your data:{" "}
+          <a href="mailto:dev.mohammadramiz@gmail.com">dev.mohammadramiz@gmail.com</a>
         </p>
       </div>
     </>

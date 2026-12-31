@@ -33,7 +33,6 @@ For nginx, point the root at `dist/` and keep the default `index.html` handling;
 ## Still to fill in
 
 - `[DATE]`: the privacy policy's effective date (`src/pages/Privacy.tsx`).
-- `[CONTACT EMAIL]`: in the privacy policy's Contact section and in the footer (`src/components/Footer.tsx`).
 
 ## Layout
 
