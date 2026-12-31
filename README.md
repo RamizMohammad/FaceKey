@@ -30,10 +30,6 @@ Upload the contents of `dist/` to any static host (Vercel, Netlify, Cloudflare P
 
 For nginx, point the root at `dist/` and keep the default `index.html` handling; `/privacy` will redirect to `/privacy/`.
 
-## Still to fill in
-
-- `[DATE]`: the privacy policy's effective date (`src/pages/Privacy.tsx`).
-
 ## Layout
 
 - `src/pages/`: the four pages. The words come from the site prompt.

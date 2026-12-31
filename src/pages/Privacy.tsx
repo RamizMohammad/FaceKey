@@ -5,7 +5,7 @@ export function Privacy() {
     <>
       <PageHead eyebrow="Legal" title="Privacy policy" narrow>
         <p className="muted">
-          Effective date: <span className="placeholder">[DATE]</span>
+          Effective date: 31 December 2026
         </p>
       </PageHead>
 
