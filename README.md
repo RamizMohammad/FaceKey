@@ -1,6 +1,6 @@
 # FaceKey website
 
-The information site for FaceKey, built with Vite, React, TypeScript, Tailwind CSS v4 and Motion. It is one page of six full-screen panels that move, while the page itself never scrolls. Each address below is prerendered to its own static HTML file holding the full text, and opens the page at its own panel, so the site works on any static host and `/privacy/` is a real page for Google Play. Hash links (`#home`, `#how`, `#inside`, `#technical`, `#promise`, `#privacy`) open a panel directly.
+The information site for FaceKey, built with Vite, React, TypeScript, Tailwind CSS v4 and Motion. The home page is three full-screen panels (Home, How it works, Inside the app) that move while the page itself never scrolls, followed by the footer; `#home`, `#how` and `#inside` open a panel directly. Technical details, Our promise and Privacy policy are separate, ordinary pages. Each address below is prerendered to its own static HTML file holding the full text, so the site works on any static host and `/privacy/` is a real page for Google Play.
 
 No cookies, analytics, embeds or requests to other servers: fonts, app screens and scripts are all served from the site itself.
 
@@ -38,8 +38,9 @@ For nginx, point the root at `dist/` and keep the default `index.html` handling;
 ## Layout
 
 - `src/pages/`: the four pages. The words come from the site prompt.
-- `src/components/Deck.tsx`: the one-page shell: panels, wheel, swipe and key handling, section pager.
-- `src/lib/panels.ts`: the panel order and names.
+- `src/components/Deck.tsx`: the home page's panel frame: panels and wheel, swipe and key handling.
+- `src/components/DocView.tsx`: the scroll area for the separate pages.
+- `src/lib/panels.ts`: the home page's panel order and names.
 - `src/components/`: header with the dock navigation, footer with the wordmark, moving heading, intro row of screens, pinned How it works story, screen carousel, phone frames, reveal on scroll, contents list, tables.
 - `src/lib/routes.ts`: page addresses, titles and descriptions.
 - `src/styles/site.css`: Tailwind import, design tokens and all styles, including dark mode and the tactile layer.

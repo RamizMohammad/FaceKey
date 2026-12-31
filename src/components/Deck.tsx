@@ -85,10 +85,7 @@ export function Deck({ index, onChange, panels }: Props) {
   const r0 = useRef<HTMLDivElement>(null);
   const r1 = useRef<HTMLDivElement>(null);
   const r2 = useRef<HTMLDivElement>(null);
-  const r3 = useRef<HTMLDivElement>(null);
-  const r4 = useRef<HTMLDivElement>(null);
-  const r5 = useRef<HTMLDivElement>(null);
-  const scrollers = [r0, r1, r2, r3, r4, r5];
+  const scrollers = [r0, r1, r2];
   const [mounted, setMounted] = useState(false);
   const indexRef = useRef(index);
   indexRef.current = index;

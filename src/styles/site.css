@@ -1372,3 +1372,22 @@ html:not(.js) .deck-panel {
 .site-footer { overflow: visible; }
 .site-footer .wrap:last-child { padding-bottom: clamp(16px, 3vw, 32px); }
 .wordmark { width: clamp(260px, 72vw, 1080px); max-width: 100%; height: auto; margin: 8px 0 0; }
+
+/* =====================================================================
+   Structure: the home page is three panels then the footer; Technical
+   details, Our promise and Privacy policy are ordinary separate pages.
+   ===================================================================== */
+
+.js .doc-scroll {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+.js .doc-scroll::-webkit-scrollbar { width: 8px; }
+.js .doc-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 8px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+.footer-links { gap: 8px 22px; }

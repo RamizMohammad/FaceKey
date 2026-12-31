@@ -1,28 +1,17 @@
-import type { RouteKey } from "./routes";
+export type PanelId = "home" | "how" | "inside";
 
-export type PanelId = "home" | "how" | "inside" | "technical" | "promise" | "privacy";
+export type Panel = { id: PanelId; label: string };
 
-export type Panel = {
-  id: PanelId;
-  label: string;
-  /** Which page in the top navigation this panel belongs to. */
-  page: RouteKey;
-};
-
-/* The whole site is one page made of these panels, in this order. */
+/*
+ * The home page is these three full-screen panels, in this order, followed by
+ * the footer. Technical details, Our promise and Privacy policy are separate
+ * pages with their own addresses.
+ */
 export const PANELS: Panel[] = [
-  { id: "home", label: "Home", page: "home" },
-  { id: "how", label: "How it works", page: "home" },
-  { id: "inside", label: "Inside the app", page: "home" },
-  { id: "technical", label: "Technical details", page: "technical" },
-  { id: "promise", label: "Our promise", page: "promise" },
-  { id: "privacy", label: "Privacy policy", page: "privacy" },
+  { id: "home", label: "Home" },
+  { id: "how", label: "How it works" },
+  { id: "inside", label: "Inside the app" },
 ];
-
-export function panelIndexForRoute(key: RouteKey): number {
-  const i = PANELS.findIndex((p) => p.id === key);
-  return i < 0 ? 0 : i;
-}
 
 export function panelIndexForHash(hash: string): number {
   const id = hash.replace(/^#/, "");

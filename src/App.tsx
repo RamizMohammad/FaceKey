@@ -3,21 +3,53 @@ import { MotionConfig } from "motion/react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Deck } from "./components/Deck";
+import { DocView } from "./components/DocView";
 import { IntroPanel, HowPanel, InsidePanel } from "./pages/Home";
 import { Technical } from "./pages/Technical";
 import { PromisePage } from "./pages/Promise";
 import { Privacy } from "./pages/Privacy";
-import { PANELS, panelIndexForHash, panelIndexForRoute } from "./lib/panels";
+import { PANELS, panelIndexForHash } from "./lib/panels";
 import { routes, type Route } from "./lib/routes";
 
 /*
- * One page: every section of the site is a panel in a fixed frame. Each
- * prerendered address (/, /technical/, /promise/, /privacy/) opens the same
- * page at its own panel, and #home, #how, #inside, #technical, #promise and
- * #privacy link straight to a panel.
+ * The home page (/) is three full-screen panels in a fixed frame: Home, How it
+ * works, Inside the app, then the footer. #home, #how and #inside link straight
+ * to a panel. Technical details (/technical/), Our promise (/promise/) and
+ * Privacy policy (/privacy/) are separate, ordinary pages, each prerendered
+ * with its full text and ending with the footer.
  */
 export function App({ route }: { route: Route }) {
-  const [index, setIndex] = useState(() => panelIndexForRoute(route.key));
+  const isHome = route.key === "home";
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className={isHome ? "shell is-deck" : "shell is-doc"}>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {isHome ? <HomeDeck /> : <DocPage route={route} />}
+      </div>
+    </MotionConfig>
+  );
+}
+
+function DocPage({ route }: { route: Route }) {
+  const page =
+    route.key === "technical" ? <Technical /> : route.key === "promise" ? <PromisePage /> : <Privacy />;
+  return (
+    <>
+      <Header current={route.key} />
+      <main id="main" className="shell-main">
+        <DocView>
+          {page}
+          <Footer />
+        </DocView>
+      </main>
+    </>
+  );
+}
+
+function HomeDeck() {
+  const [index, setIndex] = useState(0);
   const first = useRef(true);
 
   // Follow the address: on load and whenever a link changes the hash.
@@ -43,64 +75,57 @@ export function App({ route }: { route: Route }) {
     window.history.replaceState(null, "", `#${PANELS[k].id}`);
   }, []);
 
-  // Links to a panel (#home, #how, #technical...) move straight to it and add a
-  // history entry, so Back returns to the previous panel. The browser's own jump
-  // to the anchor is skipped, because the frame itself never scrolls.
+  // Links to a panel (#home, #how, #inside) move straight to it and add a
+  // history entry, so Back returns to the previous panel.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as HTMLElement | null)?.closest("a");
       const href = a?.getAttribute("href");
-      if (!href || !href.startsWith("#")) return;
-      const k = panelIndexForHash(href);
+      if (!href) return;
+      const hash = href.startsWith("/#") ? href.slice(1) : href;
+      if (!hash.startsWith("#")) return;
+      const k = panelIndexForHash(hash);
       if (k < 0) return;
       e.preventDefault();
       setIndex(k);
-      if (window.location.hash !== href) window.history.pushState(null, "", href);
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  // Move focus to the new panel, so keyboard and screen reader users land in it.
+  // Move focus into the new panel, so keyboard and screen reader users land in it.
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     const el = document.querySelector<HTMLElement>(`[data-panel="${PANELS[index].id}"] .panel-scroll`);
     el?.focus({ preventScroll: true });
-    document.title = PANELS[index].id === "home" ? routes[0].title : `${PANELS[index].label} · FaceKey`;
+    document.title = index === 0 ? routes[0].title : `${PANELS[index].label} · FaceKey`;
   }, [index]);
 
   const panels = {
     home: <IntroPanel />,
     how: <HowPanel />,
-    inside: <InsidePanel />,
-    technical: <Technical />,
-    promise: <PromisePage />,
-    privacy: (
+    inside: (
       <>
-        <Privacy />
+        <InsidePanel />
         <Footer />
       </>
     ),
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="shell">
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <Header
-          current={PANELS[index].page}
-          tone={PANELS[index].id === "home" ? "dark" : "auto"}
-          position={index}
-          total={PANELS.length}
-          sectionLabel={PANELS[index].label}
-        />
-        <main id="main" className="shell-main">
-          <Deck index={index} onChange={goTo} panels={panels} />
-        </main>
-      </div>
-    </MotionConfig>
+    <>
+      <Header
+        current="home"
+        tone={index === 0 ? "dark" : "auto"}
+        position={index}
+        total={PANELS.length}
+        sectionLabel={PANELS[index].label}
+      />
+      <main id="main" className="shell-main">
+        <Deck index={index} onChange={goTo} panels={panels} />
+      </main>
+    </>
   );
 }

@@ -49,7 +49,7 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
     <header className={tone === "dark" ? "site-header on-dark" : "site-header"} ref={ref}>
       <div className="wrap header-row">
         <div className="brand-group">
-          <a className="brand" href="#home">
+          <a className="brand" href="/#home">
             <Mark />
             <span>FaceKey</span>
           </a>
@@ -67,7 +67,7 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
             {routes.map((r) => (
               <li key={r.key}>
                 <motion.a
-                  href={`#${r.key}`}
+                  href={r.key === "home" ? "/#home" : r.path}
                   aria-current={r.key === current ? "page" : undefined}
                   className={r.key === target ? "is-target" : undefined}
                   onPointerEnter={() => setHover(r.key)}

@@ -102,16 +102,12 @@ The orbiting ring from the Bluejack pass is replaced by the filling ring in the 
 
 Reduced motion: the row stops bobbing, the story is no longer pinned and every step is shown in full, and Motion drops the springs and slides.
 
-## One page, panels that move (current structure)
+## Structure (current)
 
-The whole site is a single page in a fixed frame: the browser page never scrolls. Below the header sit six full-screen panels, in order: Home, How it works, Inside the app, Technical details, Our promise, Privacy policy.
-
-- **Moving between panels:** the mouse wheel or trackpad, a swipe, Page Up/Down or the arrow keys move to the next or previous panel, with a short spring slide and a soft blur on the panel leaving. The top navigation, the section pager on the right (bottom on phones) and every link on the site (#home, #how, #inside, #technical, #promise, #privacy) jump straight to a panel.
-- **Long panels scroll inside:** How it works, Technical details, Our promise and Privacy policy scroll within their own area. Only when that area reaches its top or bottom does the next wheel turn, swipe or key press change panel. The pinned How it works story, the reveal effects and the contents marker all follow the panel's own scroll.
-- **Addresses:** /, /technical/, /promise/ and /privacy/ are each prerendered with the full text of every panel and open the page at their own panel, so /privacy/ stays a permanent address with the whole policy in its HTML for Google Play.
-- **Focus:** moving to a panel puts keyboard focus in it, and hidden panels are taken out of the tab order and away from screen readers.
-- **Reduced motion:** panels switch instantly and the How it works story is no longer pinned.
-- **Without script:** the panels stack as one ordinary long page.
+- **Home (/)** is three full-screen panels in a fixed frame, in this order: Home, How it works, Inside the app, then the footer at the end of the last panel. The browser page itself never scrolls; the wheel, a swipe, Page Up/Down or the arrow keys move one panel at a time, and #home, #how and #inside link straight to a panel. A progress bar on the header's edge and a counter ("02/03 How it works") show where you are.
+- **Technical details (/technical/), Our promise (/promise/) and Privacy policy (/privacy/)** are separate, ordinary pages opened from the header and the footer. Each scrolls normally and ends with the footer. There is no progress bar or counter on them; the header marks the current page.
+- Every address is prerendered with its full text, so /privacy/ is a permanent page with the whole policy in its HTML for Google Play.
+- Without script, every page reads as an ordinary long page.
 
 ## Polish pass
 

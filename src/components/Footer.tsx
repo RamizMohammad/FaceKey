@@ -8,7 +8,13 @@ export function Footer() {
             Contact: <span className="placeholder">[CONTACT EMAIL]</span>
           </p>
           <p>
-            <a href="#privacy">Privacy policy</a>
+            <a href="/technical/">Technical details</a>
+          </p>
+          <p>
+            <a href="/promise/">Our promise</a>
+          </p>
+          <p>
+            <a href="/privacy/">Privacy policy</a>
           </p>
         </div>
       </div>
