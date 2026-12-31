@@ -38,7 +38,7 @@ For nginx, point the root at `dist/` and keep the default `index.html` handling;
 ## Layout
 
 - `src/pages/`: the four pages. The words come from the site prompt.
-- `src/components/`: header with the dock navigation, footer with the wordmark, moving heading, tick ring, phone frames, reveal on scroll, contents list, tables.
+- `src/components/`: header with the dock navigation, footer with the wordmark, moving heading, intro row of screens, pinned How it works story, screen carousel, phone frames, reveal on scroll, contents list, tables.
 - `src/lib/routes.ts`: page addresses, titles and descriptions.
 - `src/styles/site.css`: Tailwind import, design tokens and all styles, including dark mode and the tactile layer.
 - `public/`: fonts (with their SIL Open Font License files), app screens cropped from the walkthrough, favicon.

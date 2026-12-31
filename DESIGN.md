@@ -90,6 +90,18 @@ The site is Vite + React + TypeScript + Tailwind CSS v4 + Motion, prerendered to
 
 All of it turns off for reduced motion (Motion's reducedMotion setting plus CSS media queries).
 
+## Home animation system (after the Moonpail reference)
+
+Home now runs as three scroll scenes, with app screens in the role the bottles play in the reference. Nothing is copied from it; only the way the scenes move.
+
+1. **Intro, dark navy:** the heading, text and buttons sit top left; below them twelve app screens stand in a long row that recedes into the distance to the right, each phone bobbing gently. As the page scrolls, the row swings round toward the viewer and slides away (Motion `useScroll` and `useTransform`).
+2. **How it works, pinned:** the section is about three screens tall and its content stays put while you scroll. A large phone on the left tilts slightly and changes screen for each step; the three steps on the right highlight one at a time (the others fade to grey); a rail of numbered markers on the far left shows progress; the tick ring behind the phone fills from a third to all 72 ticks; and two lines of soft, blurred words from the prompt ("On your phone", "Face scan") drift in opposite directions behind everything.
+3. **Inside the app, carousel:** on a light blue field, the screens sit in a row; the chosen one rises to the centre, grows and stands on a soft glow while the rest step back. A big title slides up to swap (Scan, Unlock window, Sign in, Matched, Paused, Passkeys, Settings, Consent, from the walkthrough's captions), with a short line under it. Previous and next buttons, a counter, arrow keys, or a click on any phone move it. A huge blurred "FaceKey" sits behind.
+
+The orbiting ring from the Bluejack pass is replaced by the filling ring in the pinned story.
+
+Reduced motion: the row stops bobbing, the story is no longer pinned and every step is shown in full, and Motion drops the springs and slides.
+
 ## Motion
 
-Only the hero ring moves on its own. It stops for reduced-motion settings, when off screen, and with the Pause motion button.
+Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

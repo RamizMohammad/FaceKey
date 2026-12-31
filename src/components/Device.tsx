@@ -2,7 +2,7 @@ import { useRef, type PointerEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useFinePointer, useReducedMotionPref } from "../lib/useReducedMotionPref";
 
-const ALT: Record<string, string> = {
+export const ALT: Record<string, string> = {
   onboarding: "FaceKey’s first screen, titled Sign in with your face when your fingers can’t, with three setup steps and a Set up face scan button.",
   consent: "Set up face scan screen, shown before the camera starts: processed only on this phone, saved as an encrypted template, deleted any time in settings, with Agree and continue and Not now.",
   "scan-look": "Face scan, first step: Look straight at the camera, with the face inside a ring of ticks.",
@@ -19,9 +19,9 @@ const ALT: Record<string, string> = {
   "settings-light": "Settings: face unlock options including Delete face data, the theme choice, and app options.",
 };
 
-type ScreenProps = { name: string; darkVariant?: string; eager?: boolean };
+export type ScreenProps = { name: string; darkVariant?: string; eager?: boolean };
 
-function Screen({ name, darkVariant, eager }: ScreenProps) {
+export function Screen({ name, darkVariant, eager }: ScreenProps) {
   const img = (
     <img
       src={`/screens/${name}.webp`}
