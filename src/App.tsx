@@ -118,7 +118,7 @@ function HomeDeck() {
     <>
       <Header
         current="home"
-        tone={index === 0 ? "dark" : "auto"}
+        tone={index === 0 || index === 2 ? "dark" : "auto"}
         position={index}
         total={PANELS.length}
         sectionLabel={PANELS[index].label}

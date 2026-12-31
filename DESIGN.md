@@ -186,3 +186,14 @@ Only the intro phones bob on their own; everything else moves with scrolling or 
 ## Inside the app layout (fix)
 
 The panel is one column the height of the screen: heading, phone row, then counter and arrows. The heading block is full width (max 56rem) and centred; its title is sized from the screen with `clamp(1.75rem, min(0.5rem + 6.5vw, 10vh), 5.5rem)` and never wraps, and the caption wraps within 40rem. The phone row takes whatever height is left (minimum 200px, 240px on phones), so the counter and arrows always stay on screen. An earlier rule sized the title from the heading's own width, which made the heading shrink to nothing; it is removed.
+
+## Glass nav bar
+
+The nav is a floating rounded bar (radius 20px, 18px on phones), inset from the top and sides, with the header around it left clear so the panel colours show through. Glass: `backdrop-filter: blur(18px) saturate(160%)` with the `-webkit-` prefix, a 1px white border at low opacity, a bright inset top highlight and a soft drop shadow.
+
+- **Light glass** (How it works and the separate pages): white at 58 to 72% with navy text. In dark mode it becomes dark glass (deep navy at about 60%) with light text.
+- **Dark glass** (Home and Inside the app): white at 6 to 14% over a navy tint at 38%, with white text. The tint keeps white links above 4.5:1 even over the brightest blue (about 7:1 over #2F5BFF, 8.8:1 over #1640D8).
+- **Active link:** the electric-blue pill with white text on light glass (5.2:1); a white pill with #0B1F7A text on dark glass.
+- **Progress bar:** a 2px line along the inside of the bar's bottom edge, inset 20px, on a faint track. Home only.
+- **Menu sheet** (under 768px): the same glass at higher opacity (78 to 90%) so its links stay readable over anything.
+- **Fallback:** where the browser can't blur, the bar and sheet are solid: white, #0E1A52 over blue panels, #10162E in dark mode.

@@ -102,6 +102,15 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
           </svg>
           <span>{open ? "Close" : "Menu"}</span>
         </button>
+        {position !== undefined && total !== undefined && (
+          <motion.span
+            className="section-progress"
+            aria-hidden="true"
+            initial={false}
+            animate={{ scaleX: (position + 1) / total }}
+            transition={{ type: "spring", stiffness: 140, damping: 24 }}
+          />
+        )}
       </div>
 
       <AnimatePresence>
@@ -136,15 +145,6 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
         )}
       </AnimatePresence>
 
-      {position !== undefined && total !== undefined && (
-        <motion.span
-          className="section-progress"
-          aria-hidden="true"
-          initial={false}
-          animate={{ scaleX: (position + 1) / total }}
-          transition={{ type: "spring", stiffness: 140, damping: 24 }}
-        />
-      )}
     </header>
   );
 }
