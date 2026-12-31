@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { routes, type RouteKey } from "../lib/routes";
 import { flatRing } from "../lib/ring";
 
@@ -16,9 +16,10 @@ export function Mark() {
 }
 
 /*
- * Dock-style navigation: the four pages sit in one raised tray. A soft pill
- * rests under the current page and glides to whichever link the pointer or
- * keyboard focus is on, and the link under the pointer swells slightly.
+ * Navigation bar: a solid, frosted bar with the FaceKey mark on the left and
+ * the four pages on the right. The current page sits on a filled cobalt pill;
+ * other links light up on hover. Below 768px the links move into a menu sheet
+ * opened by a menu button.
  */
 type HeaderProps = {
   current: RouteKey;
@@ -30,9 +31,9 @@ type HeaderProps = {
 };
 
 export function Header({ current, tone = "auto", position, total, sectionLabel }: HeaderProps) {
-  const [hover, setHover] = useState<RouteKey | null>(null);
-  const target = hover ?? current;
   const ref = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Panels run under the header; they read its height from --header-h.
   useEffect(() => {
@@ -44,6 +45,18 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // The menu sheet closes with Escape, and focus goes back to the button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); buttonRef.current?.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const hrefFor = (key: RouteKey, path: string) => (key === "home" ? "/#home" : path);
 
   return (
     <header className={tone === "dark" ? "site-header on-dark" : "site-header"} ref={ref}>
@@ -62,22 +75,18 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
             </p>
           )}
         </div>
-        <nav className="dock" aria-label="Main" onPointerLeave={() => setHover(null)}>
+
+        <nav className="dock" aria-label="Main">
           <ul>
             {routes.map((r) => (
               <li key={r.key}>
                 <motion.a
-                  href={r.key === "home" ? "/#home" : r.path}
+                  href={hrefFor(r.key, r.path)}
                   aria-current={r.key === current ? "page" : undefined}
-                  className={r.key === target ? "is-target" : undefined}
-                  onPointerEnter={() => setHover(r.key)}
-                  onFocus={() => setHover(r.key)}
-                  onBlur={() => setHover(null)}
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.94 }}
+                  whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 420, damping: 24 }}
                 >
-                  {r.key === target && (
+                  {r.key === current && (
                     <motion.span
                       className="dock-pill"
                       layoutId="dock-pill"
@@ -91,7 +100,50 @@ export function Header({ current, tone = "auto", position, total, sectionLabel }
             ))}
           </ul>
         </nav>
+
+        <button
+          ref={buttonRef}
+          type="button"
+          className="menu-btn"
+          aria-expanded={open}
+          aria-controls="menu-sheet"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+          <span>{open ? "Close" : "Menu"}</span>
+        </button>
       </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="menu-sheet"
+            className="menu-sheet"
+            aria-label="Main"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+          >
+            <ul>
+              {routes.map((r) => (
+                <li key={r.key}>
+                  <a
+                    href={hrefFor(r.key, r.path)}
+                    aria-current={r.key === current ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {r.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
       {position !== undefined && total !== undefined && (
         <motion.span
           className="section-progress"

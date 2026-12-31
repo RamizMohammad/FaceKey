@@ -146,6 +146,24 @@ Reduced motion: the row stops bobbing, the story is no longer pinned and every s
 - Five phones stand on one baseline (three on phones), sized from the space left on screen so the whole panel fits at 1366 × 768 and 1920 × 1080. The chosen one is only slightly larger, the others are full colour, and the outer pair fades a little.
 - The counter and arrows sit centred under the row. The blurred wordmark behind this panel is gone.
 
+## Colour and navigation (current)
+
+Livelier palette, keeping brand cobalt:
+
+| Token | Value | Use |
+|---|---|---|
+| Cobalt | #1B45D6 | Brand, links (light) |
+| Electric | #2F5BFF (hover #4F7BFF) | Active nav pill, buttons, story ring, progress bar start |
+| Cyan | #22D3EE / soft #67E8F9 / ink #0E7490 | Highlight words on dark, hero ring, progress bar end, eyebrows (ink on light) |
+| Green | #16A34A / bright #4ADE80 / ink #15803D | Story ring when the last step is reached, promise ticks, the landing note's edge |
+| Accent gradient | Electric → Cyan | Progress bar, contents marker |
+
+Panels now each have their own field: Home is a rich electric-to-indigo gradient with cyan and green light; How it works is a light blue-to-cyan tint (deep blue-teal in dark mode); Inside the app is deep saturated cobalt with a cyan glow under the phones. Separate pages have a blue-to-cyan tinted head. Phones are full colour throughout.
+
+Nav bar: a solid frosted bar (deep navy over the Home panel) with the mark and name on the left; the current page sits on a filled electric-blue pill with white text, other links brighten on hover; the section counter is smaller and quieter. Below 768px a Menu button opens a sheet with the four pages (Escape closes it).
+
+Contrast (AA): white on electric 5.2:1, white on the Inside panel 8.6:1, light text #DBE6FF on it 6.5:1+, cyan #67E8F9 on navy 11:1, cyan ink on light tints 4.9:1, green ink on white 5:1.
+
 ## Motion
 
 Only the intro phones bob on their own; everything else moves with scrolling or a press. It stops for reduced-motion settings, when off screen, and with the Pause motion button.

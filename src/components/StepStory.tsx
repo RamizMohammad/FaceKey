@@ -52,7 +52,7 @@ export function StepStory() {
 
         <div className="wrap story-grid">
           <div className="story-visual">
-            <svg className="story-ring" viewBox="0 0 340 340" strokeWidth={3.3} aria-hidden="true" focusable="false">
+            <svg className={active === STEPS.length - 1 ? "story-ring is-done" : "story-ring"} viewBox="0 0 340 340" strokeWidth={3.3} aria-hidden="true" focusable="false">
               {TICKS.map((t, i) => (
                 <line key={i} className={i < lit ? "on" : "off"} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
               ))}
