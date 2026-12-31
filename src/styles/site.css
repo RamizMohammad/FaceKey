@@ -1630,3 +1630,12 @@ html:not(.js) .deck-panel {
 @media (max-width: 699px) {
   .carousel-title { font-size: min(3rem, 10.5cqw); }
 }
+
+/* Logo: outline mark only, white on dark and blue surfaces, cobalt on light ones */
+.brand svg { width: 30px; height: 30px; border-radius: 0; box-shadow: none !important; color: #1b45d6; }
+.site-header.on-dark .brand svg { color: #ffffff; }
+.footer-brand svg { color: #1b45d6; }
+.menu-sheet-brand svg { color: #1b45d6; }
+@media (prefers-color-scheme: dark) {
+  .brand svg, .footer-brand svg, .menu-sheet-brand svg { color: #ffffff; }
+}

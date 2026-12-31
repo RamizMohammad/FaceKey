@@ -167,16 +167,17 @@ Contrast (AA): white on electric 5.2:1, white on the Inside panel 8.6:1, light t
 
 ## Logo
 
-The FaceKey logo is a white rounded-square face, two upright eyes and a gentle smile, on a cobalt (#1B45D6) tile. It is redrawn as SVG from the original PNG (kept at public/logo/facekey-logo-original.png) and used in the nav bar, the mobile menu and the footer, and as the favicon and app icons.
+The FaceKey logo is the outline mark alone: a rounded-square face with two upright eyes and a gentle smile, with no tile behind it. It is redrawn as SVG from the original PNG (kept at public/logo/facekey-logo-original.png). On the site (nav bar, mobile menu, footer) it is white on dark and blue surfaces and cobalt #1B45D6 on light ones. The browser tab icons are the cobalt outline on a transparent background (light blue in dark browser themes). The home-screen app icons keep the cobalt tile, because a transparent icon shows on a black or random background there.
 
 | File | Use |
 |---|---|
-| public/logo/facekey-logo.svg, public/favicon.svg | Cobalt tile with white mark |
+| public/favicon.svg | Outline mark, cobalt (light blue in dark themes), transparent |
+| public/logo/facekey-logo.svg | Cobalt tile with white mark, for app icons |
 | public/logo/facekey-mark-white.svg | Mark alone in white, for dark backgrounds |
 | public/logo/facekey-mark-cobalt.svg | Mark alone in cobalt, for light backgrounds |
-| public/favicon-16.png, favicon-32.png | Browser tab icons |
-| public/apple-touch-icon.png | 180 px, square, for iOS home screens |
-| public/icon-192.png, icon-512.png | App icon sizes |
+| public/favicon-16.png, favicon-32.png | Browser tab icons: cobalt outline, transparent |
+| public/apple-touch-icon.png | 180 px cobalt tile, for iOS home screens (kept as a tile) |
+| public/icon-192.png, icon-512.png | App icon sizes (kept as a tile) |
 
 ## Motion
 
